@@ -1,0 +1,2543 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartRoute — Cek Rute Suroboyo Bus, Wira-Wiri & Halte Terdekat Surabaya</title>
+
+  <!-- SEO Meta Tags & Semantic Discovery -->
+  <meta name="description" content="SmartRoute Surabaya: Panduan lengkap rute Suroboyo Bus dan Wira-Wiri Suroboyo (Feeder). Cari halte terdekat dari lokasi Anda, cek transit koridor R1–R4 & FD01–FD12, tarif, jadwal, dan peta GPS Surabaya." />
+  <meta name="keywords" content="SmartRoute, SmartRoute Surabaya, Suroboyo Bus, Wira-Wiri Suroboyo, Feeder Surabaya, Rute Suroboyo Bus, Halte Terdekat Surabaya, Transportasi Umum Surabaya, Jadwal Suroboyo Bus, Tarif Wira-Wiri, Peta Bus Surabaya" />
+  <meta name="author" content="SmartRoute Surabaya" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#2563eb" />
+
+  <!-- Open Graph / Social Media SEO -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:title" content="SmartRoute — Panduan Rute Suroboyo Bus & Wira-Wiri Surabaya" />
+  <meta property="og:description" content="Temukan halte keberangkatan terdekat, pilih naik Suroboyo Bus atau Wira-Wiri Feeder, dan lihat panduan transit otomatis ke seluruh penjuru Kota Surabaya bersama SmartRoute." />
+
+  <!-- Twitter Card SEO -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SmartRoute — Rute Suroboyo Bus & Wira-Wiri Surabaya" />
+  <meta name="twitter:description" content="Cari rute Suroboyo Bus & Wira-Wiri Feeder Surabaya lengkap dengan deteksi halte terdekat dan peta GPS di SmartRoute." />
+
+  <!-- Structured Data JSON-LD (Schema.org) untuk Mesin Pencari -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "SmartRoute",
+        "alternateName": "SmartRoute Surabaya",
+        "applicationCategory": "TravelApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "id-ID",
+        "description": "Aplikasi pencari rute transportasi umum Kota Surabaya (Suroboyo Bus dan Wira-Wiri Feeder) dengan rekomendasi halte terdekat, pemilihan armada, dan panduan transit.",
+        "areaServed": {
+          "@type": "City",
+          "name": "Surabaya",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Jawa Timur, Indonesia"
+          }
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "5000",
+          "priceCurrency": "IDR",
+          "description": "Tarif umum Rp 5.000, Pelajar/Mahasiswa Rp 2.500, Lansia & Disabilitas Gratis"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Berapa tarif Suroboyo Bus dan Wira-Wiri Suroboyo di SmartRoute?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tarif umum Rp 5.000, pelajar dan mahasiswa Rp 2.500, serta gratis untuk lansia di atas 60 tahun, veteran, dan penyandang disabilitas."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Jam berapa Suroboyo Bus dan Wira-Wiri beroperasi?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Layanan Suroboyo Bus dan Wira-Wiri Suroboyo beroperasi setiap hari mulai pukul 05.30 hingga 21.30 WIB."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html, body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .bg-grid-pattern {
+      background-image: radial-gradient(rgba(37, 99, 235, 0.12) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50/90 text-slate-900 selection:bg-blue-600 selection:text-white">
+
+  <!-- Toast Notifikasi Non-Blocking -->
+  <div id="toastContainer" class="fixed top-20 left-1/2 -translate-x-1/2 z-[9999] flex flex-col gap-2 pointer-events-none w-11/12 max-w-md"></div>
+
+  <!-- HEADER & NAVIGASI MODERN SMARTROUTE -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-xl border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Identitas Brand SmartRoute -->
+      <button type="button" onclick="navigateToPage('intro')" class="flex items-center gap-3 text-left group cursor-pointer focus:outline-none">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-700 flex items-center justify-center text-white shadow-md shadow-blue-600/25 group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-display font-extrabold text-lg tracking-tight text-slate-900 leading-none">
+              Smart<span class="text-blue-600">Route</span>
+            </span>
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200/80">
+              Surabaya
+            </span>
+          </div>
+          <span class="text-[11px] font-medium text-slate-500 hidden sm:block mt-0.5">
+            Suroboyo Bus &amp; Wira-Wiri Feeder
+          </span>
+        </div>
+      </button>
+
+      <!-- Navigasi Segmented Control (Tanpa Peta Tertanam) -->
+      <nav aria-label="Navigasi Utama" class="flex items-center gap-1 bg-slate-100/90 p-1 rounded-2xl border border-slate-200/70">
+        <button type="button" id="navBtn-intro" onclick="navigateToPage('intro')" class="nav-tab px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-white text-blue-700 shadow-xs">
+          Pengenalan
+        </button>
+        <button type="button" id="navBtn-planner" onclick="navigateToPage('planner')" class="nav-tab px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer text-slate-600 hover:text-slate-900">
+          Cari Rute
+        </button>
+        <button type="button" id="navBtn-directory" onclick="navigateToPage('directory')" class="nav-tab px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer text-slate-600 hover:text-slate-900">
+          Halte &amp; Koridor
+        </button>
+      </nav>
+
+      <!-- Tombol Pintas Langsung ke Google Maps -->
+      <button type="button" onclick="openGoogleMapsSurabayaTransit()" title="Buka Peta Transit Surabaya di Google Maps"
+        class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white border border-blue-200 hover:border-blue-600 text-xs font-bold transition-all cursor-pointer">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+        <span>Google Maps</span>
+        <span class="text-[11px]">↗</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- KONTEN UTAMA -->
+  <main class="flex-1 flex flex-col bg-grid-pattern">
+
+    <!-- ===================================================================== -->
+    <!-- HALAMAN 1: PENGENALAN MODERN SMARTROUTE (BENTO LAYOUT)                -->
+    <!-- ===================================================================== -->
+    <section id="page-intro" class="page-section flex-1">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
+
+        <!-- Bento Hero Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <!-- Hero Card Utama (Aksen Biru Gelap Modern) -->
+          <div class="lg:col-span-8 bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 text-white rounded-3xl p-6 sm:p-9 shadow-xl shadow-blue-950/15 relative overflow-hidden flex flex-col justify-between">
+            <div class="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-blue-500/20 blur-3xl pointer-events-none"></div>
+            <div class="absolute -left-16 -bottom-20 w-64 h-64 rounded-full bg-sky-400/15 blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 space-y-4">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 text-blue-200 text-xs font-semibold border border-blue-400/30 backdrop-blur-sm">
+                <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+                <span>Asisten Mobilitas Kota Surabaya • Terhubung Google Maps</span>
+              </div>
+
+              <h1 class="font-display font-extrabold text-2xl sm:text-4xl text-white leading-tight tracking-tight">
+                Temukan Halte &amp; Rute Bus Surabaya dengan <span class="text-sky-400">SmartRoute</span>.
+              </h1>
+
+              <p class="text-sm sm:text-base text-blue-100/85 leading-relaxed max-w-xl">
+                Masukkan lokasi Anda dan destinasi tujuan. SmartRoute otomatis menentukan <strong>halte keberangkatan terdekat</strong>, memandu pilihan <strong>Suroboyo Bus</strong> atau <strong>Wira-Wiri Feeder</strong>, dan menunjukkan <strong>titik lokasi halte di Google Maps</strong>.
+              </p>
+            </div>
+
+            <div class="relative z-10 pt-7 flex flex-wrap items-center gap-3">
+              <button type="button" onclick="navigateToPage('planner')" class="px-5 py-3 rounded-2xl bg-blue-500 hover:bg-blue-400 text-white font-display font-bold text-sm shadow-lg shadow-blue-500/30 transition-all flex items-center gap-2 cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+                </svg>
+                <span>Cari Rute &amp; Lokasi Halte</span>
+              </button>
+
+              <button type="button" onclick="navigateToPage('directory')" class="px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/15 backdrop-blur-sm transition-all flex items-center gap-2 cursor-pointer">
+                <svg class="w-4 h-4 text-sky-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span>Lihat Daftar Lokasi Halte</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Bento Card Kanan: Ringkasan Jaringan & Tarif -->
+          <div class="lg:col-span-4 bg-white border border-slate-200/90 rounded-3xl p-6 shadow-sm flex flex-col justify-between space-y-5">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Jaringan Terintegrasi</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">05.30 – 21.30</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div class="rounded-2xl bg-blue-50/70 border border-blue-100 p-3.5">
+                  <p class="font-display font-extrabold text-2xl text-blue-700">55</p>
+                  <p class="text-xs font-medium text-slate-600 mt-0.5">Titik Halte Resmi</p>
+                </div>
+                <div class="rounded-2xl bg-indigo-50/70 border border-indigo-100 p-3.5">
+                  <p class="font-display font-extrabold text-2xl text-indigo-700">16</p>
+                  <p class="text-xs font-medium text-slate-600 mt-0.5">Koridor Bus &amp; Feeder</p>
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-3.5 space-y-1.5">
+                <p class="text-xs font-bold text-slate-800">Tarif Resmi Terintegrasi</p>
+                <div class="flex items-center justify-between text-xs text-slate-600">
+                  <span>Penumpang Umum</span>
+                  <strong class="text-slate-900">Rp 5.000</strong>
+                </div>
+                <div class="flex items-center justify-between text-xs text-slate-600">
+                  <span>Pelajar / Mahasiswa</span>
+                  <strong class="text-blue-700">Rp 2.500</strong>
+                </div>
+                <div class="flex items-center justify-between text-xs text-slate-600">
+                  <span>Lansia &amp; Disabilitas</span>
+                  <strong class="text-emerald-700">Gratis</strong>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" onclick="navigateToPage('directory')" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-blue-700 text-white text-xs font-bold transition-colors cursor-pointer">
+              Lihat Semua 53 Halte &amp; 16 Koridor →
+            </button>
+          </div>
+        </div>
+
+        <!-- Pertanyaan Khusus Mahasiswa UK Petra -->
+        <div class="bg-gradient-to-r from-blue-50 via-sky-50 to-indigo-50 border border-blue-200/90 rounded-3xl p-5 sm:p-6 shadow-xs">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-blue-600 text-white text-[11px] font-bold">
+                <span>🎓 Jalur Kampus Siwalankerto</span>
+              </div>
+              <h2 class="font-display font-extrabold text-base sm:text-lg text-slate-900">
+                Apakah kamu anak UK Petra (Universitas Kristen Petra)?
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-2xl">
+                Dapatkan arahan langsung ke <strong>Halte Siwalankerto</strong> atau <strong>Halte Siwalankerto 2</strong> (jalur utama <strong>Suroboyo Bus R1 &amp; SBT</strong>) lengkap dengan opsi <strong>Pesan Grab</strong> atau <strong>Jalan Kaki Saja</strong>, begitu juga arah sebaliknya ke kampus.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button type="button" onclick="handlePetraQuickAction('origin')" class="px-4 py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm shadow-blue-600/20 transition cursor-pointer">
+                Ya, Berangkat dari UK Petra →
+              </button>
+              <button type="button" onclick="handlePetraQuickAction('dest')" class="px-4 py-2.5 rounded-2xl bg-white hover:bg-blue-50 text-blue-700 border border-blue-200 text-xs font-bold transition cursor-pointer">
+                Ya, Tujuan ke UK Petra
+              </button>
+              <button type="button" onclick="handlePetraQuickAction('general')" class="px-3.5 py-2.5 rounded-2xl bg-white/80 hover:bg-white text-slate-600 border border-slate-200 text-xs font-semibold transition cursor-pointer">
+                Bukan, Pengguna Umum
+              </button>
+            </div>
+          </div>
+
+          <div id="petraHelperFeedback" class="hidden mt-4 pt-3.5 border-t border-blue-200/70 text-xs text-slate-700"></div>
+        </div>
+
+        <!-- 3 Langkah Modern Penggunaan -->
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-display font-bold text-lg sm:text-xl text-slate-900">Alur Perjalanan SmartRoute</h2>
+            <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-3 py-1 rounded-full border border-blue-100">Cepat &amp; Akurat</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <article class="bg-white border border-slate-200/90 hover:border-blue-300 rounded-3xl p-6 space-y-3 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all">
+              <div class="w-10 h-10 rounded-2xl bg-blue-600 text-white font-display font-bold text-sm flex items-center justify-center shadow-sm shadow-blue-600/20">01</div>
+              <h3 class="font-display font-bold text-base text-slate-900">Tentukan Armada &amp; Lokasi Asal</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Pilih naik <strong>Suroboyo Bus</strong>, <strong>Wira-Wiri</strong>, atau kombinasi keduanya, lalu ketik titik keberangkatan atau gunakan deteksi <strong>GPS</strong>.
+              </p>
+            </article>
+
+            <article class="bg-white border border-slate-200/90 hover:border-blue-300 rounded-3xl p-6 space-y-3 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all">
+              <div class="w-10 h-10 rounded-2xl bg-sky-600 text-white font-display font-bold text-sm flex items-center justify-center shadow-sm shadow-sky-600/20">02</div>
+              <h3 class="font-display font-bold text-base text-slate-900">Cek Rekomendasi Halte Terdekat</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                SmartRoute menampilkan <strong>halte terdekat yang perlu dikunjungi</strong> lengkap dengan patokan jalan, estimasi jarak, dan titik transit koridor.
+              </p>
+            </article>
+
+            <article class="bg-white border border-slate-200/90 hover:border-blue-300 rounded-3xl p-6 space-y-3 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all">
+              <div class="w-10 h-10 rounded-2xl bg-indigo-600 text-white font-display font-bold text-sm flex items-center justify-center shadow-sm shadow-indigo-600/20">03</div>
+              <h3 class="font-display font-bold text-base text-slate-900">Cek Titik Pin Halte di Google Maps</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Satu klik untuk melihat <strong>lokasi titik pin halte</strong> di <strong>Google Maps</strong> beserta patokan gedung/jalan agar Anda tahu persis di mana harus menunggu.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Kartu Informasi Armada -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white border border-slate-200/90 rounded-3xl p-5 sm:p-6 flex items-start gap-4 shadow-xs">
+            <div class="w-12 h-12 rounded-2xl bg-red-50 text-red-600 border border-red-100 flex items-center justify-center shrink-0 font-display font-extrabold text-sm">
+              SB
+            </div>
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-2">
+                <h3 class="font-display font-bold text-base text-slate-900">Suroboyo Bus</h3>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-red-50 text-red-700 border border-red-100">R1 • R2 • R4 • SBT</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Armada bus besar ber-AC yang melayani koridor utama lintas utara–selatan (Purabaya – Tanjung Perak) dan barat–timur (UNESA Lidah – ITS – Gunung Anyar).
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200/90 rounded-3xl p-5 sm:p-6 flex items-start gap-4 shadow-xs">
+            <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 border border-blue-100 flex items-center justify-center shrink-0 font-display font-extrabold text-sm">
+              FD
+            </div>
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-2">
+                <h3 class="font-display font-bold text-base text-slate-900">Wira-Wiri Suroboyo</h3>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-100">FD01 – FD12</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Minibus pengumpan (feeder) ber-AC yang menjangkau jalan lingkungan, stasiun kereta, kampus, dan kawasan pemukiman serta terhubung langsung dengan halte bus.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- HALAMAN 2: CARI RUTE & HALTE TERDEKAT (TERHUBUNG GOOGLE MAPS)          -->
+    <!-- ===================================================================== -->
+    <section id="page-planner" class="page-section hidden flex-1">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
+
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div class="space-y-1">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600">
+              <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+              <span>Perencana Perjalanan Cerdas</span>
+            </span>
+            <h1 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">Cari Halte Terdekat &amp; Panduan Rute</h1>
+          </div>
+          <button type="button" onclick="openGoogleMapsSurabayaTransit()" class="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-blue-50 text-blue-700 border border-slate-200 hover:border-blue-200 text-xs font-bold shadow-2xs transition cursor-pointer">
+            <span>Peta Transit Google Maps</span>
+            <span>↗</span>
+          </button>
+        </div>
+
+        <!-- Card Input Utama Modern -->
+        <div class="bg-white border border-slate-200/90 rounded-3xl p-5 sm:p-6 shadow-lg shadow-slate-200/40 space-y-5">
+
+          <!-- PEMILIHAN ARMADA TRANSPORTASI -->
+          <div class="space-y-2.5 pb-4 border-b border-slate-100">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h8m-8 4h8m-6 4h4M5 19h14a2 2 0 002-2V7a4 4 0 00-4-4H7a4 4 0 00-4 4v10a2 2 0 002 2zm2 0v2m10-2v2" />
+                </svg>
+                <span>Pilih Armada Pilihan</span>
+              </span>
+              <span id="transportModeHint" class="text-[11px] font-semibold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full">Prioritas Suroboyo Bus (+ Feeder jika perlu)</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-1.5 bg-slate-100/90 p-1.5 rounded-2xl border border-slate-200/70" role="group" aria-label="Pilih Armada Transportasi">
+              <button type="button" id="modeBtnALL" onclick="setTransportMode('ALL')" class="py-2.5 px-2 rounded-xl text-xs font-bold bg-white text-blue-700 shadow-xs transition flex flex-col sm:flex-row items-center justify-center gap-1.5 cursor-pointer">
+                <span>Prioritas Suroboyo Bus</span>
+              </button>
+              <button type="button" id="modeBtnSB" onclick="setTransportMode('SB')" class="py-2.5 px-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition flex flex-col sm:flex-row items-center justify-center gap-1.5 cursor-pointer">
+                <span class="w-2 h-2 rounded-full bg-red-600 shrink-0"></span>
+                <span>Khusus Suroboyo Bus</span>
+              </button>
+              <button type="button" id="modeBtnFD" onclick="setTransportMode('FD')" class="py-2.5 px-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition flex flex-col sm:flex-row items-center justify-center gap-1.5 cursor-pointer">
+                <span class="w-2 h-2 rounded-full bg-blue-600 shrink-0"></span>
+                <span>Khusus Wira-Wiri</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- LANGKAH 1: LOKASI KEBERANGKATAN PENGGUNA -->
+          <div class="space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="originSearchInput" class="text-xs font-bold text-slate-800 flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-blue-600 text-white text-[11px] font-bold flex items-center justify-center shadow-2xs">1</span>
+                <span>Lokasi Keberangkatan Anda (Titik Awal)</span>
+              </label>
+
+              <button type="button" id="plannerGpsBtn" onclick="detectUserGPSAndFillOrigin()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-2xs transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v2m0 16v2m10-10h-2M4 12H2m15.364-6.364l-1.414 1.414M8.05 15.95l-1.414 1.414m0-11.314l1.414 1.414m9.9 9.9l1.414 1.414M12 8a4 4 0 100 8 4 4 0 000-8z" />
+                </svg>
+                <span id="plannerGpsBtnText">Deteksi GPS Saya</span>
+              </button>
+            </div>
+
+            <!-- Baris Simulasi Lokasi Cepat -->
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 text-[11px]">
+              <span class="text-slate-400 shrink-0">Titik cepat:</span>
+              <button type="button" onclick="simulateUserLocation(-7.3395, 112.7372, 'Kampus UK Petra (Siwalankerto)')" class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white border border-blue-200 font-semibold shrink-0 transition cursor-pointer">UK Petra</button>
+              <button type="button" onclick="simulateUserLocation(-7.2654, 112.7520, 'Stasiun Surabaya Gubeng')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-600 font-medium shrink-0 transition cursor-pointer">St. Gubeng</button>
+              <button type="button" onclick="simulateUserLocation(-7.3265, 112.7318, 'Kawasan Rungkut / SIER')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-600 font-medium shrink-0 transition cursor-pointer">Rungkut</button>
+              <button type="button" onclick="simulateUserLocation(-7.2892, 112.6754, 'Perumahan Citraland')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-600 font-medium shrink-0 transition cursor-pointer">Citraland</button>
+              <button type="button" onclick="simulateUserLocation(-7.3118, 112.7285, 'Kawasan Ketintang / Gayungan')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-600 font-medium shrink-0 transition cursor-pointer">Ketintang</button>
+            </div>
+
+            <div class="relative">
+              <input
+                type="text"
+                id="originSearchInput"
+                autocomplete="off"
+                placeholder="Ketik kecamatan, perumahan, apartemen, stasiun, atau halte asal..."
+                onfocus="openLocationDropdown('origin')"
+                oninput="filterLocationDropdown('origin')"
+                class="w-full px-4 py-3 pr-10 bg-slate-50/80 border border-slate-300 rounded-2xl text-xs sm:text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/15 transition"
+              />
+              <button type="button" onclick="clearLocationField('origin')" title="Hapus lokasi asal" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1 cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+
+              <!-- Dropdown Lokasi Keberangkatan -->
+              <div id="originDropdown" class="hidden absolute left-0 right-0 mt-1.5 bg-white border border-slate-200 rounded-2xl shadow-2xl z-30 overflow-hidden">
+                <div id="originCategoryPills" class="flex items-center gap-1 p-2 bg-slate-50 border-b border-slate-100 overflow-x-auto text-[11px]"></div>
+                <div id="originDropdownList" class="max-h-64 overflow-y-auto custom-scroll divide-y divide-slate-100"></div>
+              </div>
+            </div>
+
+            <!-- Kartu Rekomendasi Halte Keberangkatan Terdekat -->
+            <div id="originStopRecommendation"></div>
+          </div>
+
+          <!-- Tombol Tukar Arah -->
+          <div class="flex items-center justify-center">
+            <button type="button" onclick="swapOriginAndDestination()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-blue-50 text-slate-600 hover:text-blue-700 border border-slate-200/80 text-xs font-semibold transition cursor-pointer">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+              </svg>
+              <span>Tukar Asal &amp; Tujuan</span>
+            </button>
+          </div>
+
+          <!-- LANGKAH 2: DESTINASI TUJUAN -->
+          <div class="space-y-2.5">
+            <label for="destSearchInput" class="text-xs font-bold text-slate-800 flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-indigo-600 text-white text-[11px] font-bold flex items-center justify-center shadow-2xs">2</span>
+              <span>Destinasi Tujuan Anda (Mall, Kampus, Wisata, RS)</span>
+            </label>
+
+            <div class="relative">
+              <input
+                type="text"
+                id="destSearchInput"
+                autocomplete="off"
+                placeholder="Ketik tujuan: TP, GM, PTC, KBS, ITS, UNAIR, UNESA, RSUD Soetomo..."
+                onfocus="openLocationDropdown('dest')"
+                oninput="filterLocationDropdown('dest')"
+                class="w-full px-4 py-3 pr-10 bg-slate-50/80 border border-slate-300 rounded-2xl text-xs sm:text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/15 transition"
+              />
+              <button type="button" onclick="clearLocationField('dest')" title="Hapus destinasi" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1 cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+
+              <!-- Dropdown Destinasi Tujuan -->
+              <div id="destDropdown" class="hidden absolute left-0 right-0 mt-1.5 bg-white border border-slate-200 rounded-2xl shadow-2xl z-30 overflow-hidden">
+                <div id="destCategoryPills" class="flex items-center gap-1 p-2 bg-slate-50 border-b border-slate-100 overflow-x-auto text-[11px]"></div>
+                <div id="destDropdownList" class="max-h-64 overflow-y-auto custom-scroll divide-y divide-slate-100"></div>
+              </div>
+            </div>
+
+            <!-- Kartu Rekomendasi Halte Tujuan Terdekat -->
+            <div id="destStopRecommendation"></div>
+          </div>
+
+          <!-- Tombol Hitung Rute -->
+          <button type="button" onclick="calculateJourneyFromLocations()" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-display font-bold text-sm shadow-md shadow-blue-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+            <span>Tampilkan Panduan Rute &amp; Transit</span>
+          </button>
+        </div>
+
+        <!-- Hasil Panduan Perjalanan -->
+        <div id="routeResultContainer" class="space-y-4">
+          <div class="bg-white border border-blue-100 rounded-3xl p-5 text-xs text-slate-700 space-y-3 shadow-xs">
+            <div class="flex items-center justify-between">
+              <p class="font-display font-bold text-sm text-slate-900">Rute Populer di Surabaya</p>
+              <span class="text-[11px] font-semibold text-blue-600">Klik untuk coba</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button type="button" onclick="applyQuickScenario('ORIG_UK_PETRA', 'DEST_PTC')" class="p-3 rounded-2xl bg-blue-50/70 hover:bg-blue-600 hover:text-white border border-blue-100 text-left text-blue-950 font-semibold transition flex items-center justify-between cursor-pointer">
+                <span>UK Petra → Pakuwon Mall / PTC (Via Gozco)</span>
+                <span>→</span>
+              </button>
+              <button type="button" onclick="applyQuickScenario('ORIG_PTC', 'DEST_UK_PETRA')" class="p-3 rounded-2xl bg-blue-50/70 hover:bg-blue-600 hover:text-white border border-blue-100 text-left text-blue-950 font-semibold transition flex items-center justify-between cursor-pointer">
+                <span>Pakuwon Mall / PTC → UK Petra (Turun Gozco)</span>
+                <span>→</span>
+              </button>
+              <button type="button" onclick="applyQuickScenario('ORIG_UK_PETRA', 'DEST_TP')" class="p-3 rounded-2xl bg-blue-50/70 hover:bg-blue-600 hover:text-white border border-blue-100 text-left text-blue-950 font-semibold transition flex items-center justify-between cursor-pointer">
+                <span>UK Petra → Tunjungan Plaza (SB R1)</span>
+                <span>→</span>
+              </button>
+              <button type="button" onclick="applyQuickScenario('ORIG_GUBENG', 'DEST_TP')" class="p-3 rounded-2xl bg-blue-50/70 hover:bg-blue-600 hover:text-white border border-blue-100 text-left text-blue-950 font-semibold transition flex items-center justify-between cursor-pointer">
+                <span>Stasiun Gubeng → Tunjungan Plaza</span>
+                <span>→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- HALAMAN 3: DIREKTORI LENGKAP HALTE & KORIDOR                          -->
+    <!-- ===================================================================== -->
+    <section id="page-directory" class="page-section hidden flex-1">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
+
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div class="space-y-1">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600">
+              <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+              <span>Basis Data Transportasi Surabaya</span>
+            </span>
+            <h1 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">Direktori Halte &amp; Koridor Resmi</h1>
+            <p class="text-xs sm:text-sm text-slate-600">
+              Temukan seluruh 55 halte dan 16 koridor Suroboyo Bus &amp; Wira-Wiri, lalu buka lokasi titik halte langsung di Google Maps.
+            </p>
+          </div>
+          <button type="button" onclick="openGoogleMapsSurabayaTransit()" class="self-start sm:self-auto inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs transition cursor-pointer">
+            <span>Buka Peta Surabaya di Google Maps ↗</span>
+          </button>
+        </div>
+
+        <!-- Pencarian Halte Cepat -->
+        <div class="bg-white border border-slate-200/90 rounded-3xl p-4 sm:p-6 shadow-sm space-y-4">
+          <div class="relative">
+            <input
+              type="text"
+              id="directoryStopSearch"
+              oninput="renderStopsDirectory()"
+              placeholder="Cari nama halte, kawasan, mall, stasiun, atau singkatan (mis. TP, ITS, Gubeng, Rungkut)..."
+              class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-300 rounded-2xl text-xs sm:text-sm font-medium focus:outline-none focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/15"
+            />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+          </div>
+
+          <div id="directoryStopsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 max-h-[30rem] overflow-y-auto custom-scroll pr-1"></div>
+        </div>
+
+        <!-- Daftar Koridor -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-display font-bold text-lg text-slate-900">Daftar Koridor Resmi</h2>
+            <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs">
+              <button type="button" id="corrFilter-ALL" onclick="setCorridorFilter('ALL')" class="px-3 py-1 rounded-lg font-semibold bg-white text-blue-700 shadow-2xs cursor-pointer">Semua (16)</button>
+              <button type="button" id="corrFilter-SB" onclick="setCorridorFilter('SB')" class="px-3 py-1 rounded-lg font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">Suroboyo Bus</button>
+              <button type="button" id="corrFilter-FD" onclick="setCorridorFilter('FD')" class="px-3 py-1 rounded-lg font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">Wira-Wiri</button>
+            </div>
+          </div>
+
+          <div id="corridorsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER RINGKAS -->
+  <footer class="bg-white border-t border-slate-200/80 py-5 px-4 text-center text-xs text-slate-500">
+    <p>
+      <strong class="text-slate-800">SmartRoute Surabaya</strong> — Panduan Rute Suroboyo Bus &amp; Wira-Wiri Feeder Terhubung Langsung ke Google Maps.
+    </p>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- JAVASCRIPT: BASIS DATA SURABAYA, MESIN SEMANTIK & INTEGRASI GOOGLE MAPS -->
+  <!-- ======================================================================= -->
+  <script>
+    /**
+     * 1. BASIS DATA LENGKAP HALTE RESMI SURABAYA (53 HALTE UTAMA & TRANSIT HUB)
+     */
+    const SURABAYA_STOPS = [
+      { id: 'PURABAYA', name: 'Terminal Purabaya (Bungurasih)', gmapsQuery: 'Terminal Purabaya Bungurasih, Surabaya', area: 'Waru / Surabaya Selatan', lat: -7.3516, lng: 112.7244, isHub: true, landmarkHint: 'Selter Keberangkatan Bus Kota sisi utara Terminal Purabaya', aliases: 'bungurasih terminal bus antar kota waru sidoarjo' },
+      { id: 'DUKUH_MENANGGAL', name: 'Halte Dukuh Menanggal', gmapsQuery: 'Halte Dukuh Menanggal, Surabaya', area: 'Gayungan', lat: -7.3435, lng: 112.7289, isHub: false, landmarkHint: 'Depan Jl. Ahmad Yani sisi timur dekat Bundaran Waru', aliases: 'bundaran waru cito city of tomorrow' },
+      { id: 'SIWALANKERTO', name: 'Halte Siwalankerto (Arah KBS / Kota)', gmapsQuery: 'Halte Siwalankerto, Surabaya', area: 'Wonocolo', lat: -7.3346, lng: 112.7302, isHub: true, landmarkHint: 'Jl. Ahmad Yani sisi timur depan UINSA / ujung Jl. Siwalankerto — jalur arah utara menuju KBS & Pusat Kota (±950 m dari UK Petra)', aliases: 'siwalankerto 1 arah kbs uinsa uk petra kristen petra ahmad yani wonocolo' },
+      { id: 'SIWALANKERTO_2', name: 'Halte Siwalankerto 2 (Arah Purabaya / Seberang UINSA)', gmapsQuery: 'Halte Siwalankerto 2, Surabaya', area: 'Wonocolo', lat: -7.3353, lng: 112.7295, isHub: true, landmarkHint: 'Jl. Ahmad Yani sisi barat seberang ujung Jl. Siwalankerto / akses JPO — arah selatan ke Purabaya (±1 km dari UK Petra)', aliases: 'siwalankerto 2 uinsa uk petra kristen petra ahmad yani purabaya' },
+      { id: 'UK_PETRA', name: 'Halte UK Petra / Siwalankerto Timur (Feeder)', gmapsQuery: 'Halte UK Petra Siwalankerto, Surabaya', area: 'Wonocolo', lat: -7.3392, lng: 112.7365, isHub: false, landmarkHint: 'Depan Kampus Universitas Kristen Petra Jl. Siwalankerto (khusus Feeder Wira-Wiri)', aliases: 'uk petra kristen petra kampus petra siwalankerto timur' },
+      { id: 'MARGOREJO', name: 'Halte Margorejo / JX', area: 'Wonocolo', lat: -7.3175, lng: 112.7346, isHub: false, landmarkHint: 'Depan Jatim Expo (JX International) Jl. Ahmad Yani', aliases: 'jatim expo jx plaza marina margorejo' },
+      { id: 'WONOCOLO', name: 'Halte Wonocolo / Jemur Ngawinan', area: 'Wonocolo', lat: -7.3112, lng: 112.7358, isHub: false, landmarkHint: 'Dekat Flyover Wonocolo & Stasiun Wonokromo selatan', aliases: 'jemur ngawinan ketintang timur' },
+      { id: 'RSAL', name: 'Halte RSAL Dr. Ramelan', area: 'Wonokromo', lat: -7.3048, lng: 112.7369, isHub: false, landmarkHint: 'Depan gerbang utama RSAL Dr. Ramelan Jl. Gadung', aliases: 'rumah sakit angkatan laut gadung' },
+      { id: 'TIJ_JOYOBOYO', name: 'Halte TIJ / Kebun Binatang Surabaya', gmapsQuery: 'Terminal Intermoda Joyoboyo KBS, Surabaya', area: 'Wonokromo', lat: -7.2966, lng: 112.7376, isHub: true, landmarkHint: 'Terminal Intermoda Joyoboyo (TIJ) tepat seberang pintu masuk KBS', aliases: 'kbs bonbin kebun binatang terminal joyoboyo wonokromo' },
+      { id: 'DARMO', name: 'Halte Taman Bungkul / Darmo', gmapsQuery: 'Halte Taman Bungkul Raya Darmo, Surabaya', area: 'Wonokromo', lat: -7.2912, lng: 112.7397, isHub: false, landmarkHint: 'Trotoar timur Taman Bungkul Jl. Raya Darmo', aliases: 'taman bungkul raya darmo' },
+      { id: 'GOZCO', name: 'Halte Gozco (Jl. Raya Darmo — Sisi Timur)', gmapsQuery: 'Halte Gozco Raya Darmo, Surabaya', area: 'Tegalsari / Darmo', lat: -7.2839, lng: 112.7399, isHub: true, landmarkHint: 'Depan Gedung Gozco Jl. Raya Darmo sisi timur — titik turun R1 (arah Kota) & R2 (dari PTC/Barat), seberang Halte Santa Maria', aliases: 'gozco raya darmo keputran taman bungkul' },
+      { id: 'SANTA_MARIA', name: 'Halte Santa Maria (Jl. Raya Darmo — Sisi Barat)', gmapsQuery: 'Halte Santa Maria Raya Darmo, Surabaya', area: 'Tegalsari / Darmo', lat: -7.2834, lng: 112.7392, isHub: true, landmarkHint: 'Depan Sekolah Santa Maria Jl. Raya Darmo sisi barat — titik naik R2 (arah PTC/Barat) & R1/SBT (arah KBS/Purabaya), seberang Halte Gozco', aliases: 'santa maria sanmar raya darmo dr sutomo keputran' },
+      { id: 'PANDIGILING', name: 'Halte Pandegiling / Urip Sumoharjo', area: 'Tegalsari', lat: -7.2778, lng: 112.7418, isHub: false, landmarkHint: 'Dekat perempatan Jl. Urip Sumoharjo – Jl. Pandegiling', aliases: 'urip sumoharjo keputran' },
+      { id: 'BASRA', name: 'Halte Basuki Rahmat / Tunjungan Plaza', gmapsQuery: 'Halte Tunjungan Plaza Basuki Rahmat, Surabaya', area: 'Genteng', lat: -7.2654, lng: 112.7405, isHub: true, landmarkHint: 'Trotoar depan Tunjungan Plaza (TP 1–3) Jl. Basuki Rahmat', aliases: 'tp tunjungan plaza basuki rahmat embong malang' },
+      { id: 'SIOLA', name: 'Halte Siola / Mal Pelayanan Publik', gmapsQuery: 'Halte Siola Tunjungan, Surabaya', area: 'Genteng', lat: -7.2564, lng: 112.7379, isHub: true, landmarkHint: 'Tepat depan Gedung Siola / Museum Surabaya Jl. Tunjungan', aliases: 'tunjungan mpp mal pelayanan publik museum surabaya genteng' },
+      { id: 'BALAI_KOTA', name: 'Halte Balai Kota / Grand City', gmapsQuery: 'Halte Balai Kota Surabaya', area: 'Genteng', lat: -7.2591, lng: 112.7478, isHub: true, landmarkHint: 'Sisi selatan Taman Surya / Balai Kota Surabaya Jl. Walikota Mustajab', aliases: 'taman surya grand city stasiun gubeng lama walikota mustajab' },
+      { id: 'TUGU_PAHLAWAN', name: 'Halte Tugu Pahlawan', area: 'Bubutan', lat: -7.2464, lng: 112.7376, isHub: false, landmarkHint: 'Sisi barat Monumen Tugu Pahlawan Jl. Pahlawan', aliases: 'monumen tugu pahlawan alun alun contong' },
+      { id: 'JMP', name: 'Halte Jembatan Merah Plaza (JMP)', gmapsQuery: 'Halte Jembatan Merah Plaza, Surabaya', area: 'Krembangan', lat: -7.2366, lng: 112.7381, isHub: true, landmarkHint: 'Depan Jembatan Merah Plaza / kawasan Kota Lama Surabaya', aliases: 'kota lama kya kya kembang jepun rajawali' },
+      { id: 'PERAK_BARAT', name: 'Halte Tanjung Perak / Pelabuhan', gmapsQuery: 'Halte Tanjung Perak, Surabaya', area: 'Pabean Cantian', lat: -7.2116, lng: 112.7294, isHub: false, landmarkHint: 'Dekat Gapura Surya Nusantara & Taman Barunawati Perak', aliases: 'pelabuhan tanjung perak gapura surya utara' },
+      { id: 'LIDAH_WETAN', name: 'Halte UNESA Lidah Wetan', gmapsQuery: 'Halte UNESA Lidah Wetan, Surabaya', area: 'Lakarsantri', lat: -7.3016, lng: 112.6716, isHub: true, landmarkHint: 'Depan gerbang utama Kampus UNESA Lidah Wetan', aliases: 'unesa lidah wetan lakarsantri danau unesa' },
+      { id: 'PTC_PAKUWON', name: 'Halte Pakuwon Mall / PTC', gmapsQuery: 'Halte Pakuwon Mall PTC, Surabaya', area: 'Wiyung', lat: -7.2896, lng: 112.6766, isHub: true, landmarkHint: 'Depan Pakuwon Trade Center (PTC) / Pakuwon Mall Jl. Mayjen Yono Suwoyo', aliases: 'ptc supermal pakuwon mall graha family wiyung' },
+      { id: 'HR_MUHAMMAD', name: 'Halte Bundaran Satelit / HR Muhammad', area: 'Dukuh Pakis', lat: -7.2889, lng: 112.7019, isHub: true, landmarkHint: 'Dekat Bundaran Satelit Jl. Mayjen HR Muhammad', aliases: 'bundaran satelit mayjen sungkono dukuh pakis' },
+      { id: 'CIPUTRA_WORLD', name: 'Halte Ciputra World / Mayjen Sungkono', area: 'Dukuh Pakis', lat: -7.2928, lng: 112.7192, isHub: false, landmarkHint: 'Depan Mall Ciputra World Surabaya Jl. Mayjen Sungkono', aliases: 'ciputra world mayjen sungkono pakis' },
+      { id: 'KUTAI', name: 'Halte Kutai / Indragiri', area: 'Wonokromo', lat: -7.2938, lng: 112.7316, isHub: false, landmarkHint: 'Pertigaan Jl. Kutai – Jl. Indragiri dekat Taman Kunang-Kunang', aliases: 'indragiri darmokali' },
+      { id: 'SONO_KEMBANG', name: 'Halte Sono Kembang / Kayoon', area: 'Genteng', lat: -7.2686, lng: 112.7458, isHub: false, landmarkHint: 'Dekat Pasar Bunga Kayoon & Monumen Kapal Selam', aliases: 'kayoon monkasel delta plaza' },
+      { id: 'GUBENG_STASIUN', name: 'Halte Stasiun Gubeng / Dharmawangsa', gmapsQuery: 'Halte Stasiun Gubeng, Surabaya', area: 'Gubeng', lat: -7.2656, lng: 112.7524, isHub: true, landmarkHint: 'Sisi timur Stasiun Gubeng Baru Jl. Gubeng Masjid / Prof. Dr. Moestopo', aliases: 'stasiun kereta api gubeng baru dharmawangsa' },
+      { id: 'RSUD_SOETOMO', name: 'Halte RSUD Dr. Soetomo / UNAIR A', gmapsQuery: 'Halte RSUD Dr. Soetomo, Surabaya', area: 'Gubeng', lat: -7.2683, lng: 112.7586, isHub: true, landmarkHint: 'Depan RSUD Dr. Soetomo & Fakultas Kedokteran UNAIR Kampus A', aliases: 'karang menjangan unair kampus a fakultas kedokteran rumah sakit soetomo' },
+      { id: 'KERTAJAYA', name: 'Halte Kertajaya / Dharmawangsa', area: 'Gubeng', lat: -7.2779, lng: 112.7575, isHub: false, landmarkHint: 'Perempatan Jl. Kertajaya – Jl. Dharmawangsa', aliases: 'kertajaya pucang' },
+      { id: 'GALAXY_MALL', name: 'Halte Galaxy Mall / MERR', gmapsQuery: 'Halte Galaxy Mall MERR, Surabaya', area: 'Mulyorejo', lat: -7.2756, lng: 112.7812, isHub: true, landmarkHint: 'Depan Galaxy Mall 1–3 Jl. Dr. Ir. H. Soekarno (MERR)', aliases: 'gm galaxy mall merr kertajaya indah' },
+      { id: 'UNAIR_C', name: 'Halte UNAIR Kampus C / Mulyorejo', gmapsQuery: 'Halte UNAIR Kampus C, Surabaya', area: 'Mulyorejo', lat: -7.2684, lng: 112.7844, isHub: true, landmarkHint: 'Depan gerbang utama Kampus C Universitas Airlangga & RSUA', aliases: 'universitas airlangga kampus c rsua rumah sakit unair mulyorejo' },
+      { id: 'BUNDARAN_ITS', name: 'Halte Bundaran ITS / PENS', gmapsQuery: 'Halte Bundaran ITS, Surabaya', area: 'Sukolilo', lat: -7.2816, lng: 112.7905, isHub: true, landmarkHint: 'Dekat Bundaran ITS & Kampus PENS / PPNS Jl. Raya ITS', aliases: 'its pens ppns sukolilo keputih' },
+      { id: 'KEJAWAN_PUTIH', name: 'Halte Kejawan Putih Tambak / Pakuwon City', area: 'Mulyorejo', lat: -7.2746, lng: 112.8045, isHub: false, landmarkHint: 'Dekat Pakuwon City Mall / East Coast Center', aliases: 'pakuwon city east coast laguna keputih' },
+      { id: 'GUNUNG_ANYAR', name: 'Halte Terminal Gunung Anyar / UPN', area: 'Gunung Anyar', lat: -7.3364, lng: 112.7892, isHub: true, landmarkHint: 'Selter Terminal Gunung Anyar dekat Kampus UPN Veteran Jatim', aliases: 'upn veteran gunung anyar rungkut madya' },
+      { id: 'MERR_RUNGKUT', name: 'Halte MERR Rungkut Madya', area: 'Rungkut', lat: -7.3266, lng: 112.7814, isHub: false, landmarkHint: 'Perempatan Jl. Dr. Ir. H. Soekarno (MERR) – Jl. Rungkut Madya', aliases: 'rungkut madya yakaya sier merr' },
+      { id: 'MERR_STIKOM', name: 'Halte MERR Kedung Baruk / Dinamika', area: 'Rungkut', lat: -7.3112, lng: 112.7811, isHub: false, landmarkHint: 'Depan Universitas Dinamika (STIKOM) Jl. Raya Kedung Baruk', aliases: 'stikom dinamika kedung baruk penjangansari' },
+      { id: 'MERR_SEMOLOWARU', name: 'Halte MERR Semolowaru / UNTAG', area: 'Sukolilo', lat: -7.2986, lng: 112.7812, isHub: false, landmarkHint: 'Dekat Kampus UNTAG & Unitomo Jl. Semolowaru / MERR', aliases: 'untag unitomo nginden semolowaru' },
+      { id: 'TERMINAL_BRATANG', name: 'Halte Terminal Bratang', area: 'Gubeng', lat: -7.2981, lng: 112.7634, isHub: true, landmarkHint: 'Area Terminal Bratang & Pasar Burung Bratang Jl. Raya Manyar', aliases: 'bratang pasar burung manyar krukah' },
+      { id: 'NGAGEL', name: 'Halte Ngagel Jaya Selatan', area: 'Gubeng', lat: -7.2916, lng: 112.7536, isHub: false, landmarkHint: 'Dekat Marvel City / Carefour Ngagel', aliases: 'ngagel marvel city bilka' },
+      { id: 'KETINTANG', name: 'Halte UNESA Ketintang / Telkom', area: 'Gayungan', lat: -7.3126, lng: 112.7285, isHub: false, landmarkHint: 'Depan Kampus UNESA Ketintang & Graha Pena', aliases: 'unesa ketintang graha pena gayungan' },
+      { id: 'KARAH', name: 'Halte Karah / Jambangan', area: 'Jambangan', lat: -7.3189, lng: 112.7165, isHub: false, landmarkHint: 'Jl. Ketintang Baru / Jl. Raya Karah Jambangan', aliases: 'jambangan kebonsari pagesangan' },
+      { id: 'WIYUNG_PASAR', name: 'Halte Pasar Wiyung / Menganti', area: 'Wiyung', lat: -7.3125, lng: 112.6914, isHub: true, landmarkHint: 'Depan Pasar Wiyung Jl. Raya Menganti', aliases: 'menganti balas klumprik babatan wiyung' },
+      { id: 'BABATAN', name: 'Halte Babatan Pratama', area: 'Wiyung', lat: -7.3046, lng: 112.6778, isHub: false, landmarkHint: 'Jl. Raya Babatan UNESA menuju Lidah Wetan', aliases: 'babatan mukti pratama' },
+      { id: 'CITRALAND', name: 'Halte G-Walk Citraland', area: 'Sambikerep', lat: -7.2876, lng: 112.6552, isHub: false, landmarkHint: 'Area kuliner G-Walk Citraland Jl. Niaga Gapura', aliases: 'gwalk ciputra sambikerep made' },
+      { id: 'MANUKAN', name: 'Halte Manukan Kulon / Tandes', area: 'Tandes', lat: -7.2624, lng: 112.6716, isHub: true, landmarkHint: 'Jl. Manukan Tama dekat Pasar Manukan', aliases: 'tandes manukan tama balongsari bibis' },
+      { id: 'BENOWO', name: 'Halte Terminal Benowo / RSUD BDH', area: 'Pakal', lat: -7.2412, lng: 112.6256, isHub: true, landmarkHint: 'Terminal Benowo & dekat RSUD Bhakti Dharma Husada (BDH) / Stadion GBT', aliases: 'bdh gelora bung tomo gbt pakal sememi' },
+      { id: 'TAMBAK_OSOWILANGUN', name: 'Halte Terminal Tambak Osowilangun (TOW)', area: 'Benowo', lat: -7.2216, lng: 112.6584, isHub: true, landmarkHint: 'Selter Terminal Tambak Osowilangun Surabaya Barat', aliases: 'tow osowilangun romokalisari' },
+      { id: 'MARGOMULYO', name: 'Halte Margomulyo / Greges', area: 'Asemrowo', lat: -7.2435, lng: 112.6924, isHub: false, landmarkHint: 'Jl. Raya Margomulyo kawasan pergudangan', aliases: 'asemrowo greges dupak' },
+      { id: 'PASAR_TURI', name: 'Halte Stasiun Pasar Turi', area: 'Bubutan', lat: -7.2484, lng: 112.7305, isHub: true, landmarkHint: 'Depan Stasiun Surabaya Pasar Turi Jl. Semarang', aliases: 'stasiun pasar turi dupak grosir' },
+      { id: 'KAPAS_KRAMPUNG', name: 'Halte Kapas Krampung / Tambaksari', area: 'Tambaksari', lat: -7.2512, lng: 112.7589, isHub: false, landmarkHint: 'Depan Kaza City Mall & Stadion Gelora 10 November', aliases: 'kaza tambaksari pacar keling gelora 10 november' },
+      { id: 'RS_SOEWANDHI', name: 'Halte RSUD Dr. Mohamad Soewandhi', area: 'Simokerto', lat: -7.2458, lng: 112.7556, isHub: false, landmarkHint: 'Depan RSUD Soewandhi Jl. Tambakrejo', aliases: 'tambakrejo kapasan simokerto' },
+      { id: 'KENJERAN_PARK', name: 'Halte Kenjeran Park / Pantai Ria', area: 'Bulak', lat: -7.2489, lng: 112.7978, isHub: true, landmarkHint: 'Gerbang utama Kenjeran Park (Kenpark) & Atlantis Land', aliases: 'kenpark atlantis land sukollilo baru' },
+      { id: 'SENTRA_IKAN_BULAK', name: 'Halte Sentra Ikan Bulak (SIB)', area: 'Bulak', lat: -7.2348, lng: 112.7896, isHub: false, landmarkHint: 'Depan Sentra Ikan Bulak & Taman Suroboyo Pantai Kenjeran', aliases: 'sib taman suroboyo pantai kenjeran jembatan suroboyo' },
+      { id: 'SURAMADU', name: 'Halte Kedung Cowek / Jembatan Suramadu', area: 'Kenjeran', lat: -7.2185, lng: 112.7782, isHub: false, landmarkHint: 'Akses masuk Jembatan Suramadu sisi Surabaya', aliases: 'kedung cowek tambak wedi suramadu' },
+      { id: 'AMPEL', name: 'Halte Wisata Religi Sunan Ampel', area: 'Semampir', lat: -7.2298, lng: 112.7435, isHub: false, landmarkHint: 'Jl. Nyamplungan / Kawasan Wisata Religi Masjid Ampel', aliases: 'masjid sunan ampel nyamplungan pegirian' },
+      { id: 'RUNGKUT_INDUSTRI', name: 'Halte SIER / Rungkut Industri', area: 'Tenggilis Mejoyo', lat: -7.3268, lng: 112.7614, isHub: false, landmarkHint: 'Kawasan Industri PT SIER Jl. Rungkut Industri Raya', aliases: 'sier tenggilis mejoyo ubaya' },
+      { id: 'UBAYA_TENGGILIS', name: 'Halte UBAYA / Tenggilis Mejoyo', area: 'Tenggilis Mejoyo', lat: -7.3212, lng: 112.7678, isHub: false, landmarkHint: 'Dekat Kampus Universitas Surabaya (UBAYA) Tenggilis', aliases: 'universitas surabaya ubaya kendangsari' }
+    ];
+
+    /**
+     * 2. DAFTAR KORIDOR RESMI SUROBOYO BUS (SB) & WIRA-WIRI FEEDER (FD)
+     */
+    const SURABAYA_CORRIDORS = [
+      {
+        code: 'R1',
+        operator: 'SB',
+        operatorName: 'Suroboyo Bus',
+        name: 'Purabaya — Tanjung Perak (Via Darmo - Tunjungan)',
+        color: '#dc2626',
+        headway: '10–15 mnt',
+        tariff: 'Rp 5.000 (Umum) / Rp 2.500 (Pelajar)',
+        stops: ['PURABAYA', 'DUKUH_MENANGGAL', 'SIWALANKERTO_2', 'SIWALANKERTO', 'MARGOREJO', 'WONOCOLO', 'KETINTANG', 'RSAL', 'TIJ_JOYOBOYO', 'DARMO', 'GOZCO', 'PANDIGILING', 'BASRA', 'SIOLA', 'TUGU_PAHLAWAN', 'JMP', 'PERAK_BARAT'],
+        forwardStops: ['PURABAYA', 'DUKUH_MENANGGAL', 'SIWALANKERTO_2', 'SIWALANKERTO', 'MARGOREJO', 'WONOCOLO', 'KETINTANG', 'RSAL', 'TIJ_JOYOBOYO', 'DARMO', 'GOZCO', 'PANDIGILING', 'BASRA', 'SIOLA', 'TUGU_PAHLAWAN', 'JMP', 'PERAK_BARAT'],
+        reverseStops: ['PERAK_BARAT', 'JMP', 'TUGU_PAHLAWAN', 'SIOLA', 'BASRA', 'PANDIGILING', 'SANTA_MARIA', 'DARMO', 'TIJ_JOYOBOYO', 'RSAL', 'KETINTANG', 'WONOCOLO', 'MARGOREJO', 'SIWALANKERTO', 'SIWALANKERTO_2', 'DUKUH_MENANGGAL', 'PURABAYA']
+      },
+      {
+        code: 'R2',
+        operator: 'SB',
+        operatorName: 'Suroboyo Bus',
+        name: 'UNESA Lidah Wetan — Kejawan Putih Tambak (Via Darmo - Tunjungan - Gubeng)',
+        color: '#b91c1c',
+        headway: '12–15 mnt',
+        tariff: 'Rp 5.000 (Umum) / Rp 2.500 (Pelajar)',
+        stops: ['LIDAH_WETAN', 'PTC_PAKUWON', 'HR_MUHAMMAD', 'CIPUTRA_WORLD', 'KUTAI', 'GOZCO', 'PANDIGILING', 'BASRA', 'SIOLA', 'BALAI_KOTA', 'GUBENG_STASIUN', 'RSUD_SOETOMO', 'KERTAJAYA', 'GALAXY_MALL', 'UNAIR_C', 'BUNDARAN_ITS', 'KEJAWAN_PUTIH'],
+        forwardStops: ['LIDAH_WETAN', 'PTC_PAKUWON', 'HR_MUHAMMAD', 'CIPUTRA_WORLD', 'KUTAI', 'GOZCO', 'PANDIGILING', 'BASRA', 'SIOLA', 'BALAI_KOTA', 'GUBENG_STASIUN', 'RSUD_SOETOMO', 'KERTAJAYA', 'GALAXY_MALL', 'UNAIR_C', 'BUNDARAN_ITS', 'KEJAWAN_PUTIH'],
+        reverseStops: ['KEJAWAN_PUTIH', 'BUNDARAN_ITS', 'UNAIR_C', 'GALAXY_MALL', 'KERTAJAYA', 'RSUD_SOETOMO', 'GUBENG_STASIUN', 'BALAI_KOTA', 'SIOLA', 'BASRA', 'PANDIGILING', 'SANTA_MARIA', 'KUTAI', 'CIPUTRA_WORLD', 'HR_MUHAMMAD', 'PTC_PAKUWON', 'LIDAH_WETAN']
+      },
+      {
+        code: 'R4',
+        operator: 'SB',
+        operatorName: 'Suroboyo Bus',
+        name: 'Purabaya — UNAIR Kampus C — Bundaran ITS / PENS',
+        color: '#e11d48',
+        headway: '15 mnt',
+        tariff: 'Rp 5.000 (Umum) / Rp 2.500 (Pelajar)',
+        stops: ['PURABAYA', 'DUKUH_MENANGGAL', 'SIWALANKERTO_2', 'SIWALANKERTO', 'TERMINAL_BRATANG', 'NGAGEL', 'GUBENG_STASIUN', 'RSUD_SOETOMO', 'UNAIR_C', 'GALAXY_MALL', 'BUNDARAN_ITS']
+      },
+      {
+        code: 'SBT',
+        operator: 'SB',
+        operatorName: 'Suroboyo Bus',
+        name: 'Purabaya — Darmo — Tunjungan — Tugu Pahlawan (Tembaan)',
+        color: '#991b1b',
+        headway: '15–20 mnt',
+        tariff: 'Rp 5.000 (Umum) / Rp 2.500 (Pelajar)',
+        stops: ['PURABAYA', 'DUKUH_MENANGGAL', 'SIWALANKERTO_2', 'SIWALANKERTO', 'KETINTANG', 'TIJ_JOYOBOYO', 'DARMO', 'GOZCO', 'PANDIGILING', 'BASRA', 'SIOLA', 'TUGU_PAHLAWAN'],
+        forwardStops: ['PURABAYA', 'DUKUH_MENANGGAL', 'SIWALANKERTO_2', 'SIWALANKERTO', 'KETINTANG', 'TIJ_JOYOBOYO', 'DARMO', 'GOZCO', 'PANDIGILING', 'BASRA', 'SIOLA', 'TUGU_PAHLAWAN'],
+        reverseStops: ['TUGU_PAHLAWAN', 'SIOLA', 'BASRA', 'PANDIGILING', 'SANTA_MARIA', 'DARMO', 'TIJ_JOYOBOYO', 'KETINTANG', 'SIWALANKERTO', 'SIWALANKERTO_2', 'DUKUH_MENANGGAL', 'PURABAYA']
+      },
+      {
+        code: 'FD01',
+        operator: 'FD',
+        operatorName: 'Wira-Wiri Feeder',
+        name: 'Terminal Benowo — Tunjungan / Siola',
+        color: '#0284c7',
+        headway: '12–15 mnt',
+        tariff: 'Rp 5.000 (Gratis Transit 2 Jam)',
+        stops: ['BENOWO', 'MANUKAN', 'MARGOMULYO', 'PASAR_TURI', 'TUGU_PAHLAWAN', 'SIOLA', 'BASRA']
+      },
+      {
+        code: 'FD02',
+        operator: 'FD',
+        operatorName: 'Wira-Wiri Feeder',
+        name: 'Mayjen Sungkono — Balai Kota / Gubeng',
+        color: '#0369a1',
+        headway: '10–15 mnt',
+        tariff: 'Rp 5.000 (Gratis Transit 2 Jam)',
+        stops: ['HR_MUHAMMAD', 'CIPUTRA_WORLD', 'KUTAI', 'PANDIGILING', 'BASRA', 'BALAI_KOTA', 'GUBENG_STASIUN']
+      },
+      {
+        code: 'FD03',
+        operator: 'FD',
+        operatorName: 'Wira-Wiri Feeder',
+        name: 'TIJ Joyoboyo — Gunung Anyar (Via Bratang - Rungkut)',
+        color: '#0ea5e9',
+        headway: '12–15 mnt',
+        tariff: 'Rp 5.000 (Gratis Transit 2 Jam)',
+        stops: ['TIJ_JOYOBOYO', 'NGAGEL', 'TERMINAL_BRATANG', 'UBAYA_TENGGILIS', 'RUNGKUT_INDUSTRI', 'MERR_RUNGKUT', 'GUNUNG_ANYAR']
+      },
+      {
+        code: 'FD04',
+        operator: 'FD',
+        operatorName: 'Wira-Wiri Feeder',
+        name: 'SIER Rungkut — UK Petra — Purabaya (Via Ketintang)',
+        color: '#0284c7',
+        headway: '15 mnt',
+        tariff: 'Rp 5.000 (Gratis Transit 2 Jam)',
+        stops: ['RUNGKUT_INDUSTRI', 'UBAYA_TENGGILIS', 'MARGOREJO', 'KETINTANG', 'KARAH', 'UK_PETRA', 'SIWALANKERTO', 'SIWALANKERTO_2', 'PURABAYA']
+      },
+      {
+        code: 'FD05',
+        operator: 'FD',
+        operatorName: 'Wira-Wiri Feeder',
+        name: 'Mayjen Sungkono — Pasar Wiyung — Citraland',
+        color: '#0369a1',
+        headway: '15 mnt',
+        tariff: 'Rp 5.000 (Gratis Transit 2 Jam)',
+        stops: ['HR_MUHAMMAD', 'WIYUNG_PASAR', 'BABATAN', 'LIDAH_WETAN', 'PTC_PAKUWON', 'CITRALAND']
+      },
+      {
+        code: 'FD06',
+        operator: 'FD',
+        operatorName: 'Wira-Wiri Feeder',
+        name: 'TIJ Joyoboyo — Lakarsantri / Lidah Wetan',
+        color: '#0ea5e9',
+        headway: '15 mnt',
+        tariff: 'Rp 5.000 (Gratis Transit 2 Jam)',
+        stops: ['TIJ_JOYOBOYO', 'KUTAI', 'CIPUTRA_WORLD', 'WIYUNG_PASAR', 'BABATAN', 'LIDAH_WETAN']
+      },
+      {
+        code: 'FD07',
+        operator: 'FD',
+        operatorName: 'Wira-Wiri Feeder',
+        name: 'Stasiun Pasar Turi — RSUD Soetomo — UNAIR C',
+        color: '#0284c7',
+        headway: '12–15 mnt',
+        tariff: 'Rp 5.000 (Gratis Transit 2 Jam)',
+        stops: ['PASAR_TURI', 'SIOLA', 'BALAI_KOTA', 'GUBENG_STASIUN', 'RSUD_SOETOMO', 'GALAXY_MALL', 'UNAIR_C']
+      },
+      {
+        code: 'FD08',
+        operator: 'FD',
+        operatorName: 'Wira-Wiri Feeder',
+        name: 'UNESA Lidah Wetan — Tambak Osowilangun (TOW)',
+        color: '#0369a1',
+        headway: '15–20 mnt',
+        tariff: 'Rp 5.000 (Gratis Transit 2 Jam)',
+        stops: ['LIDAH_WETAN', 'PTC_PAKUWON', 'CITRALAND', 'MANUKAN', 'BENOWO', 'TAMBAK_OSOWILANGUN']
+      },
+      {
+        code: 'FD09',
+        operator: 'FD',
+        operatorName: 'Wira-Wiri Feeder',
+        name: 'Terminal Bratang — Bundaran ITS — Kenjeran Park',
+        color: '#0ea5e9',
+        headway: '12–15 mnt',
+        tariff: 'Rp 5.000 (Gratis Transit 2 Jam)',
+        stops: ['TERMINAL_BRATANG', 'KERTAJAYA', 'GALAXY_MALL', 'UNAIR_C', 'BUNDARAN_ITS', 'KEJAWAN_PUTIH', 'KENJERAN_PARK']
+      },
+      {
+        code: 'FD10',
+        operator: 'FD',
+        operatorName: 'Wira-Wiri Feeder',
+        name: 'Terminal Bratang — Kapas Krampung — Sentra Ikan Bulak',
+        color: '#0284c7',
+        headway: '15 mnt',
+        tariff: 'Rp 5.000 (Gratis Transit 2 Jam)',
+        stops: ['TERMINAL_BRATANG', 'RSUD_SOETOMO', 'KAPAS_KRAMPUNG', 'RS_SOEWANDHI', 'KENJERAN_PARK', 'SENTRA_IKAN_BULAK']
+      },
+      {
+        code: 'FD11',
+        operator: 'FD',
+        operatorName: 'Wira-Wiri Feeder',
+        name: 'Jembatan Merah (JMP) — Ampel — Suramadu — Bulak',
+        color: '#0369a1',
+        headway: '15 mnt',
+        tariff: 'Rp 5.000 (Gratis Transit 2 Jam)',
+        stops: ['JMP', 'AMPEL', 'RS_SOEWANDHI', 'SURAMADU', 'SENTRA_IKAN_BULAK']
+      },
+      {
+        code: 'FD12',
+        operator: 'FD',
+        operatorName: 'Wira-Wiri Feeder',
+        name: 'Terminal Purabaya — UK Petra — Ketintang — TIJ Joyoboyo',
+        color: '#0ea5e9',
+        headway: '12–15 mnt',
+        tariff: 'Rp 5.000 (Gratis Transit 2 Jam)',
+        stops: ['PURABAYA', 'DUKUH_MENANGGAL', 'UK_PETRA', 'SIWALANKERTO_2', 'SIWALANKERTO', 'KARAH', 'KETINTANG', 'WONOCOLO', 'TIJ_JOYOBOYO']
+      }
+    ];
+
+    /**
+     * 3. PEMISAHAN KATEGORI LOKASI KEBERANGKATAN VS DESTINASI TUJUAN
+     */
+    const SURABAYA_ORIGIN_LOCATIONS = [
+      { id: 'ORIG_UK_PETRA', name: 'Kampus UK Petra (Universitas Kristen Petra)', category: 'Kampus & Area Kost', area: 'Siwalankerto / Wonocolo', lat: -7.3395, lng: 112.7372, isUkPetra: true, keywords: 'uk petra kristen petra kampus siwalankerto' },
+      { id: 'ORIG_PTC', name: 'Pakuwon Mall / PTC (Surabaya Barat)', category: 'Apartemen & Perumahan', area: 'Wiyung / Surabaya Barat', lat: -7.2896, lng: 112.6766, keywords: 'ptc supermal pakuwon mall graha family wiyung' },
+      { id: 'ORIG_GUBENG', name: 'Stasiun Surabaya Gubeng', category: 'Stasiun & Terminal', area: 'Gubeng', lat: -7.2654, lng: 112.7520, keywords: 'stasiun kereta api gubeng baru lama' },
+      { id: 'ORIG_PASARTURI', name: 'Stasiun Surabaya Pasar Turi', category: 'Stasiun & Terminal', area: 'Bubutan', lat: -7.2482, lng: 112.7308, keywords: 'stasiun pasar turi kereta' },
+      { id: 'ORIG_PURABAYA', name: 'Terminal Purabaya (Bungurasih)', category: 'Stasiun & Terminal', area: 'Waru / Selatan', lat: -7.3516, lng: 112.7244, keywords: 'bungurasih terminal bus' },
+      { id: 'ORIG_RUNGKUT', name: 'Kawasan Pemukiman Rungkut / SIER', category: 'Pemukiman & Kecamatan', area: 'Rungkut', lat: -7.3265, lng: 112.7805, keywords: 'rungkut madya sier medokan ayu' },
+      { id: 'ORIG_KETINTANG', name: 'Area Kost & Pemukiman Ketintang', category: 'Kampus & Area Kost', area: 'Gayungan', lat: -7.3118, lng: 112.7285, keywords: 'ketintang gayungan unesa telkom' },
+      { id: 'ORIG_CITRALAND', name: 'Perumahan Citraland / Sambikerep', category: 'Apartemen & Perumahan', area: 'Surabaya Barat', lat: -7.2892, lng: 112.6565, keywords: 'citraland gwalk ciputra' },
+      { id: 'ORIG_PAKUWON_CITY', name: 'Perumahan Pakuwon City / Laguna', category: 'Apartemen & Perumahan', area: 'Mulyorejo', lat: -7.2742, lng: 112.8040, keywords: 'pakuwon city laguna kejawan putih' },
+      { id: 'ORIG_MANYAR', name: 'Kawasan Manyar / Kertajaya', category: 'Pemukiman & Kecamatan', area: 'Gubeng / Sukolilo', lat: -7.2835, lng: 112.7645, keywords: 'manyar kertoarjo kertajaya bratang' },
+      { id: 'ORIG_MANUKAN', name: 'Pemukiman Manukan / Tandes', category: 'Pemukiman & Kecamatan', area: 'Tandes', lat: -7.2624, lng: 112.6716, keywords: 'manukan tandes balongsari' },
+      { id: 'ORIG_WIYUNG', name: 'Perumahan Graha Family / Wiyung', category: 'Apartemen & Perumahan', area: 'Wiyung', lat: -7.2950, lng: 112.6810, keywords: 'graha family wiyung babatan' },
+      { id: 'ORIG_BENOWO', name: 'Kawasan Benowo / Pakal', category: 'Pemukiman & Kecamatan', area: 'Pakal', lat: -7.2412, lng: 112.6256, keywords: 'benowo pakal sememi' },
+      { id: 'ORIG_KENJERAN_RES', name: 'Pemukiman Kenjeran / Bulak', category: 'Pemukiman & Kecamatan', area: 'Bulak', lat: -7.2360, lng: 112.7885, keywords: 'kenjeran bulak kedung cowek' }
+    ];
+
+    const SURABAYA_DESTINATIONS = [
+      { id: 'DEST_UK_PETRA', name: 'Kampus UK Petra (Universitas Kristen Petra)', category: 'Kampus', area: 'Siwalankerto / Wonocolo', lat: -7.3395, lng: 112.7372, isUkPetra: true, keywords: 'uk petra kristen petra kampus siwalankerto' },
+      { id: 'DEST_TP', name: 'Tunjungan Plaza (TP 1–6)', category: 'Mall & Belanja', area: 'Genteng', lat: -7.2624, lng: 112.7392, keywords: 'tp tunjungan plaza basuki rahmat embong malang' },
+      { id: 'DEST_GM', name: 'Galaxy Mall 1–3', category: 'Mall & Belanja', area: 'Mulyorejo', lat: -7.2756, lng: 112.7812, keywords: 'gm galaxy mall merr kertajaya indah' },
+      { id: 'DEST_PTC', name: 'Pakuwon Mall / PTC', category: 'Mall & Belanja', area: 'Wiyung', lat: -7.2896, lng: 112.6766, keywords: 'ptc supermal pakuwon mall' },
+      { id: 'DEST_CIPUTRA_WORLD', name: 'Ciputra World Surabaya', category: 'Mall & Belanja', area: 'Dukuh Pakis', lat: -7.2928, lng: 112.7192, keywords: 'ciputra world mayjen sungkono' },
+      { id: 'DEST_GRAND_CITY', name: 'Grand City Mall / Balai Kota', category: 'Mall & Belanja', area: 'Genteng', lat: -7.2616, lng: 112.7495, keywords: 'grand city taman surya balai kota' },
+      { id: 'DEST_KBS', name: 'Kebun Binatang Surabaya (KBS)', category: 'Wisata & Taman', area: 'Wonokromo', lat: -7.2962, lng: 112.7368, keywords: 'kbs bonbin kebun binatang joyoboyo' },
+      { id: 'DEST_BUNGKUL', name: 'Taman Bungkul', category: 'Wisata & Taman', area: 'Wonokromo', lat: -7.2912, lng: 112.7397, keywords: 'taman bungkul darmo' },
+      { id: 'DEST_KENPARK', name: 'Kenjeran Park / Pantai Kenjeran', category: 'Wisata & Taman', area: 'Bulak', lat: -7.2489, lng: 112.7978, keywords: 'kenpark atlantis land pantai kenjeran sib' },
+      { id: 'DEST_KOTA_LAMA', name: 'Wisata Kota Lama & Jembatan Merah', category: 'Wisata & Taman', area: 'Krembangan', lat: -7.2366, lng: 112.7381, keywords: 'jmp kota lama kya kya tugu pahlawan' },
+      { id: 'DEST_AMPEL', name: 'Wisata Religi Sunan Ampel', category: 'Wisata & Taman', area: 'Semampir', lat: -7.2298, lng: 112.7435, keywords: 'masjid sunan ampel' },
+      { id: 'DEST_ITS', name: 'Kampus ITS Sukolilo / PENS', category: 'Kampus', area: 'Sukolilo', lat: -7.2816, lng: 112.7945, keywords: 'its institut teknologi sepuluh nopember pens ppns' },
+      { id: 'DEST_UNAIR_C', name: 'Kampus UNAIR C Mulyorejo', category: 'Kampus', area: 'Mulyorejo', lat: -7.2684, lng: 112.7844, keywords: 'unair universitas airlangga kampus c' },
+      { id: 'DEST_UNESA_LIDAH', name: 'Kampus UNESA Lidah Wetan', category: 'Kampus', area: 'Lakarsantri', lat: -7.3016, lng: 112.6716, keywords: 'unesa lidah wetan' },
+      { id: 'DEST_UNESA_KETINTANG', name: 'Kampus UNESA Ketintang', category: 'Kampus', area: 'Gayungan', lat: -7.3126, lng: 112.7285, keywords: 'unesa ketintang' },
+      { id: 'DEST_UPN', name: 'Kampus UPN Veteran Jatim', category: 'Kampus', area: 'Gunung Anyar', lat: -7.3335, lng: 112.7885, keywords: 'upn veteran gunung anyar' },
+      { id: 'DEST_UBAYA', name: 'Kampus UBAYA Tenggilis', category: 'Kampus', area: 'Tenggilis Mejoyo', lat: -7.3212, lng: 112.7678, keywords: 'ubaya universitas surabaya' },
+      { id: 'DEST_SOETOMO', name: 'RSUD Dr. Soetomo / UNAIR A', category: 'Rumah Sakit', area: 'Gubeng', lat: -7.2683, lng: 112.7586, keywords: 'rsud soetomo karang menjangan unair a' },
+      { id: 'DEST_SOEWANDHI', name: 'RSUD Dr. Mohamad Soewandhi', category: 'Rumah Sakit', area: 'Simokerto', lat: -7.2458, lng: 112.7556, keywords: 'rsud soewandhi tambakrejo' },
+      { id: 'DEST_SIOLA', name: 'Mal Pelayanan Publik Siola', category: 'Stasiun & Layanan Publik', area: 'Genteng', lat: -7.2564, lng: 112.7379, keywords: 'mpp siola tunjungan museum surabaya' }
+    ];
+
+    // Indeks Cepat Halte & Koridor
+    const STOPS_BY_ID = {};
+    SURABAYA_STOPS.forEach(stop => {
+      stop.corridors = [];
+      STOPS_BY_ID[stop.id] = stop;
+    });
+
+    SURABAYA_CORRIDORS.forEach(corridor => {
+      const allCorridorStopIds = new Set([
+        ...(corridor.stops || []),
+        ...(corridor.forwardStops || []),
+        ...(corridor.reverseStops || [])
+      ]);
+      allCorridorStopIds.forEach(stopId => {
+        if (STOPS_BY_ID[stopId]) {
+          STOPS_BY_ID[stopId].corridors.push(corridor);
+        }
+      });
+    });
+
+    const PLACES_BY_ID = {};
+    [...SURABAYA_ORIGIN_LOCATIONS, ...SURABAYA_DESTINATIONS].forEach(place => {
+      PLACES_BY_ID[place.id] = place;
+    });
+
+    /**
+     * 4. STATE APLIKASI SMARTROUTE
+     */
+    let currentPage = 'intro';
+    let userCoords = null;
+    let selectedOriginPlace = null;
+    let selectedDestPlace = null;
+    let selectedTransportMode = 'ALL'; // 'ALL' | 'SB' | 'FD'
+    let activeCorridorFilter = 'ALL';
+    let currentDisplayedPlan = null;
+    let dropdownCategoryFilter = { origin: 'ALL', dest: 'ALL' };
+
+    // Instance Peta Leaflet
+    let surabayaMap = null;
+    let corridorsLayerGroup = null;
+    let stopsLayerGroup = null;
+    let activeRouteLayerGroup = null;
+    let userLocationLayerGroup = null;
+    let stopMarkersById = {};
+
+    /**
+     * 5. MESIN PEMAHAMAN KUERI PENCARIAN (SEMANTIC SEARCH & SINONIM SURABAYA)
+     */
+    const SURABAYA_SYNONYMS = {
+      tp: 'tunjungan plaza basuki rahmat',
+      tunjungan: 'tunjungan plaza siola basuki rahmat',
+      gm: 'galaxy mall kertajaya indah merr',
+      ptc: 'pakuwon mall supermal trade center',
+      pakuwon: 'pakuwon mall supermal ptc graha family',
+      kbs: 'kebun binatang surabaya tij joyoboyo',
+      bonbin: 'kebun binatang surabaya tij joyoboyo',
+      tij: 'terminal intermoda joyoboyo kebun binatang',
+      its: 'institut teknologi sepuluh nopember bundaran its sukolilo pens',
+      pens: 'politeknik elektronika negeri surabaya its sukolilo',
+      unair: 'universitas airlangga kampus a c mulyorejo soetomo',
+      unesa: 'universitas negeri surabaya lidah wetan ketintang',
+      upn: 'upn veteran gunung anyar rungkut',
+      uinsa: 'uin sunan ampel siwalankerto',
+      petra: 'petra kristen siwalankerto',
+      bungurasih: 'terminal purabaya waru',
+      purabaya: 'terminal purabaya bungurasih',
+      tow: 'terminal tambak osowilangun',
+      osowilangun: 'terminal tambak osowilangun tow',
+      jmp: 'jembatan merah plaza kota lama',
+      mpp: 'mal pelayanan publik siola tunjungan',
+      siola: 'mal pelayanan publik siola museum surabaya tunjungan',
+      gbt: 'gelora bung tomo benowo',
+      sib: 'sentra ikan bulak pantai kenjeran',
+      kenpark: 'kenjeran park atlantis land kenjeran',
+      kenjeran: 'kenjeran park pantai bulak',
+      gubeng: 'stasiun gubeng dharmawangsa airlangga',
+      pasarturi: 'stasiun pasar turi bubutan',
+      soetomo: 'rsud dr soetomo karang menjangan unair a',
+      soewandhi: 'rsud mohamad soewandhi tambakrejo',
+      bdh: 'rsud bhakti dharma husada benowo',
+      sby: 'surabaya',
+      rs: 'rumah sakit rsud',
+      st: 'stasiun kereta api',
+      sier: 'kawasan industri rungkut sier'
+    };
+
+    const SEARCH_STOP_WORDS = new Set([
+      'dari', 'ke', 'menuju', 'arah', 'di', 'dekat', 'sekitar', 'area',
+      'kawasan', 'halte', 'naik', 'turun', 'sby', 'bus', 'wira', 'wiri',
+      'feeder', 'jl', 'jalan', 'raya', 'kota', 'surabaya', 'mau', 'ingin', 'uk'
+    ]);
+
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function textContainsToken(haystack, token) {
+      if (!token) return false;
+      // Gunakan batas kata (word boundary) untuk token pendek (<= 3 huruf)
+      // agar "uk" atau "tp" tidak salah mencocokkan kata tengah seperti "d[uk]uh" atau "s[uk]olilo"
+      if (token.length <= 3) {
+        const regex = new RegExp(`\\b${escapeRegExp(token)}\\b`, 'i');
+        return regex.test(haystack);
+      }
+      return haystack.includes(token);
+    }
+
+    function expandSearchTokens(rawQuery) {
+      const cleaned = String(rawQuery || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9\s-]/g, ' ')
+        .replace(/-/g, ' ')
+        .trim();
+
+      if (!cleaned) return [];
+
+      const rawTokens = cleaned.split(/\s+/).filter(Boolean);
+      const meaningfulTokens = rawTokens.filter(t => !SEARCH_STOP_WORDS.has(t));
+      const baseTokens = meaningfulTokens.length > 0 ? meaningfulTokens : rawTokens;
+
+      return baseTokens.map(token => {
+        const group = new Set([token]);
+        if (SURABAYA_SYNONYMS[token]) {
+          SURABAYA_SYNONYMS[token].split(/\s+/).forEach(syn => group.add(syn));
+        }
+        return Array.from(group);
+      });
+    }
+
+    function computeSemanticMatchScore(rawQuery, primaryTitle, searchBlob) {
+      const q = String(rawQuery || '').trim().toLowerCase();
+      if (!q) return 1;
+
+      const titleLower = primaryTitle.toLowerCase();
+      if (titleLower === q) return 100;
+      if (titleLower.startsWith(q)) return 85;
+      if (textContainsToken(titleLower, q)) return 75;
+
+      const tokenGroups = expandSearchTokens(q);
+      if (tokenGroups.length === 0) return 1;
+
+      let matchedGroups = 0;
+      let bonusScore = 0;
+
+      for (const group of tokenGroups) {
+        let groupMatched = false;
+        for (const variant of group) {
+          if (textContainsToken(titleLower, variant)) {
+            groupMatched = true;
+            bonusScore += 18;
+            break;
+          }
+          if (textContainsToken(searchBlob, variant)) {
+            groupMatched = true;
+            bonusScore += 8;
+            break;
+          }
+        }
+        if (groupMatched) matchedGroups++;
+      }
+
+      if (matchedGroups === tokenGroups.length) {
+        return 40 + bonusScore;
+      }
+      if (matchedGroups > 0 && tokenGroups.length > 1) {
+        return matchedGroups * 10;
+      }
+      return 0;
+    }
+
+    function handlePetraQuickAction(actionType) {
+      const feedbackEl = document.getElementById('petraHelperFeedback');
+      if (actionType === 'origin') {
+        navigateToPage('planner');
+        setTransportMode('ALL');
+        applyQuickScenario('ORIG_UK_PETRA', 'DEST_TP');
+        showToast('Dari UK Petra diarahkan ke Halte Siwalankerto (bisa Grab atau jalan kaki)!', 'success');
+        return;
+      }
+      if (actionType === 'dest') {
+        navigateToPage('planner');
+        setTransportMode('ALL');
+        const destPetra = PLACES_BY_ID['DEST_UK_PETRA'];
+        if (destPetra) {
+          setSelectedLocation('dest', {
+            name: destPetra.name,
+            area: destPetra.area,
+            lat: destPetra.lat,
+            lng: destPetra.lng,
+            isExactStop: false,
+            stopId: null,
+            isUkPetra: true
+          });
+        }
+        showToast('Tujuan ke UK Petra diarahkan turun di Halte Siwalankerto 2 / Siwalankerto (bisa Grab atau jalan kaki)!', 'info');
+        return;
+      }
+
+      if (feedbackEl) {
+        feedbackEl.classList.remove('hidden');
+        feedbackEl.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span>Siap! SmartRoute telah mengoptimalkan rute utama menggunakan armada <strong>Suroboyo Bus (R1, R2, R4, SBT)</strong> ke seluruh penjuru Surabaya.</span>
+            <button type="button" onclick="navigateToPage('planner')" class="px-3 py-1 rounded-xl bg-blue-600 text-white font-bold cursor-pointer">
+              Mulai Cari Rute →
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    /**
+     * 6. UTILITAS GEOSPASIAL, NAVIGASI HALAMAN & TOAST
+     */
+    function updateDynamicSEO(customTitle, customDescription) {
+      const defaultTitle = 'SmartRoute — Cek Rute Suroboyo Bus, Wira-Wiri & Halte Terdekat Surabaya';
+      const defaultDesc = 'SmartRoute Surabaya: Panduan lengkap rute Suroboyo Bus dan Wira-Wiri Suroboyo (Feeder). Cari halte terdekat dari lokasi Anda, cek transit koridor R1–R4 & FD01–FD12, tarif, jadwal, dan Google Maps.';
+      document.title = customTitle || defaultTitle;
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) {
+        metaDesc.setAttribute('content', customDescription || defaultDesc);
+      }
+    }
+
+    function calculateHaversineKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+        Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return R * c;
+    }
+
+    function formatDistance(km) {
+      if (km < 1) {
+        return `${Math.round(km * 1000)} m`;
+      }
+      return `${km.toFixed(1)} km`;
+    }
+
+    function buildGoogleMapsStopQuery(stop) {
+      if (!stop) return 'Halte Suroboyo Bus, Surabaya';
+      if (stop.gmapsQuery) return stop.gmapsQuery;
+      const cleanName = stop.name
+        .replace(/\s*\([^)]*\)/g, '')
+        .replace(/\s*\/\s*/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      return `${cleanName}, Surabaya`;
+    }
+
+    function buildGoogleMapsStopLocationUrl(stop) {
+      const queryText = buildGoogleMapsStopQuery(stop);
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(queryText)}`;
+    }
+
+    function estimateGrabMinutes(distanceKm) {
+      return Math.max(2, Math.round(distanceKm * 3.2));
+    }
+
+    function buildGrabAppBookingUrl(fromLat, fromLng, fromName, toLat, toLng, toName) {
+      const deepLink = `grab://open?screenType=BOOKING&pickUpLatitude=${fromLat}&pickUpLongitude=${fromLng}&pickUpName=${encodeURIComponent(fromName)}&dropOffLatitude=${toLat}&dropOffLongitude=${toLng}&dropOffName=${encodeURIComponent(toName)}`;
+      const webFallback = 'https://www.grab.com/id/transport/';
+      return `https://grab.onelink.me/2695613898?af_dp=${encodeURIComponent(deepLink)}&af_web_dp=${encodeURIComponent(webFallback)}`;
+    }
+
+    function openGoogleMapsSurabayaTransit() {
+      if (selectedOriginPlace && selectedOriginPlace.nearestStopId && STOPS_BY_ID[selectedOriginPlace.nearestStopId]) {
+        const url = buildGoogleMapsStopLocationUrl(STOPS_BY_ID[selectedOriginPlace.nearestStopId]);
+        window.open(url, '_blank', 'noopener,noreferrer');
+        return;
+      }
+      const defaultTransitUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Halte Suroboyo Bus, Surabaya')}`;
+      window.open(defaultTransitUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    function copyTextToClipboardSafe(text) {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.select();
+        const success = document.execCommand('copy');
+        document.body.removeChild(textarea);
+        if (success) {
+          showToast('Panduan rute berhasil disalin ke clipboard!', 'success');
+        } else {
+          showToast('Gagal menyalin teks panduan rute.', 'error');
+        }
+      } catch (err) {
+        showToast('Tidak dapat menyalin teks pada browser ini.', 'error');
+      }
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+
+      const styles = {
+        success: 'bg-emerald-600 text-white border-emerald-500',
+        error: 'bg-rose-600 text-white border-rose-500',
+        info: 'bg-slate-900 text-white border-slate-700'
+      };
+
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 transition-all duration-300 ${styles[type] || styles.info}`;
+      toast.innerHTML = `<span>${message}</span>`;
+
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-6px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function navigateToPage(pageName) {
+      currentPage = pageName;
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('hidden'));
+      const activeSection = document.getElementById(`page-${pageName}`);
+      if (activeSection) {
+        activeSection.classList.remove('hidden');
+      }
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.className = 'nav-tab px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer text-slate-600 hover:text-slate-900';
+      });
+      const activeBtn = document.getElementById(`navBtn-${pageName}`);
+      if (activeBtn) {
+        activeBtn.className = 'nav-tab px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-white text-blue-700 shadow-xs';
+      }
+
+      if (pageName === 'directory') {
+        updateDynamicSEO(
+          'Daftar Lengkap Halte & 16 Koridor Suroboyo Bus / Wira-Wiri — SmartRoute',
+          'Direktori lengkap seluruh titik halte dan rute koridor Suroboyo Bus (R1, R2, R4, SBT) serta Wira-Wiri Suroboyo (FD01–FD12) terhubung langsung ke Google Maps.'
+        );
+        renderStopsDirectory();
+        renderCorridorList();
+      } else if (pageName === 'planner') {
+        updateDynamicSEO(
+          'Cari Rute & Halte Terdekat Surabaya — SmartRoute',
+          'Masukkan lokasi asal dan destinasi di Surabaya untuk mengetahui halte keberangkatan terdekat, pilihan Suroboyo Bus atau Wira-Wiri, dan panduan transit.'
+        );
+      } else {
+        updateDynamicSEO();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * 7. PEMILIHAN ARMADA, DETEKSI GPS & DROPDOWN LOKASI / DESTINASI
+     */
+    function setTransportMode(mode) {
+      selectedTransportMode = mode;
+
+      const modeStyles = {
+        ALL: {
+          hint: 'Prioritas Suroboyo Bus (+ Feeder jika perlu)',
+          activeClass: 'py-2.5 px-2 rounded-xl text-xs font-bold bg-white text-blue-700 shadow-xs transition flex flex-col sm:flex-row items-center justify-center gap-1.5 cursor-pointer'
+        },
+        SB: {
+          hint: 'Hanya menampilkan koridor Suroboyo Bus (R1, R2, R4, SBT)',
+          activeClass: 'py-2.5 px-2 rounded-xl text-xs font-bold bg-white text-red-700 shadow-xs transition flex flex-col sm:flex-row items-center justify-center gap-1.5 cursor-pointer'
+        },
+        FD: {
+          hint: 'Hanya menampilkan minibus Wira-Wiri Feeder (FD01–FD12)',
+          activeClass: 'py-2.5 px-2 rounded-xl text-xs font-bold bg-white text-blue-700 shadow-xs transition flex flex-col sm:flex-row items-center justify-center gap-1.5 cursor-pointer'
+        }
+      };
+
+      const inactiveClass = 'py-2.5 px-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition flex flex-col sm:flex-row items-center justify-center gap-1.5 cursor-pointer';
+
+      ['ALL', 'SB', 'FD'].forEach(m => {
+        const btn = document.getElementById(`modeBtn${m}`);
+        if (!btn) return;
+        btn.className = m === mode ? modeStyles[m].activeClass : inactiveClass;
+      });
+
+      const hintEl = document.getElementById('transportModeHint');
+      if (hintEl && modeStyles[mode]) {
+        hintEl.textContent = modeStyles[mode].hint;
+      }
+
+      if (selectedOriginPlace) {
+        setSelectedLocation('origin', selectedOriginPlace);
+      }
+      if (selectedDestPlace) {
+        setSelectedLocation('dest', selectedDestPlace);
+      }
+      if (selectedOriginPlace && selectedDestPlace) {
+        calculateJourneyFromLocations();
+      }
+    }
+
+    function detectUserGPSAndFillOrigin() {
+      const btnText = document.getElementById('plannerGpsBtnText');
+      if (!navigator.geolocation) {
+        showToast('Browser Anda tidak mendukung deteksi GPS.', 'error');
+        return;
+      }
+
+      if (btnText) btnText.textContent = 'Mencari GPS...';
+      navigator.geolocation.getCurrentPosition(
+        position => {
+          if (btnText) btnText.textContent = 'Deteksi GPS Saya';
+          const { latitude, longitude } = position.coords;
+          userCoords = { lat: latitude, lng: longitude };
+          setSelectedLocation('origin', {
+            name: 'Lokasi GPS Saya Saat Ini',
+            area: 'Surabaya (GPS Real-Time)',
+            lat: latitude,
+            lng: longitude,
+            isExactStop: false,
+            stopId: null
+          });
+          showToast('Lokasi GPS berhasil ditemukan!', 'success');
+        },
+        () => {
+          if (btnText) btnText.textContent = 'Deteksi GPS Saya';
+          showToast('Izin GPS ditolak atau tidak tersedia. Gunakan titik cepat atau ketik lokasi Anda.', 'error');
+        },
+        { enableHighAccuracy: true, timeout: 8000 }
+      );
+    }
+
+    function simulateUserLocation(lat, lng, label) {
+      userCoords = { lat, lng };
+      setSelectedLocation('origin', {
+        name: label,
+        area: 'Surabaya',
+        lat,
+        lng,
+        isExactStop: false,
+        stopId: null,
+        isUkPetra: label.toLowerCase().includes('petra')
+      });
+      showToast(`Lokasi awal diatur ke ${label}`, 'info');
+    }
+
+    function openLocationDropdown(type) {
+      const dropdown = document.getElementById(`${type}Dropdown`);
+      if (!dropdown) return;
+      dropdown.classList.remove('hidden');
+      renderDropdownCategories(type);
+      filterLocationDropdown(type);
+    }
+
+    function setDropdownCategory(type, category) {
+      dropdownCategoryFilter[type] = category;
+      renderDropdownCategories(type);
+      filterLocationDropdown(type);
+    }
+
+    function renderDropdownCategories(type) {
+      const pillContainer = document.getElementById(`${type}CategoryPills`);
+      if (!pillContainer) return;
+
+      const sourceList = type === 'origin' ? SURABAYA_ORIGIN_LOCATIONS : SURABAYA_DESTINATIONS;
+      const categories = ['ALL', ...new Set(sourceList.map(item => item.category)), 'Halte Resmi'];
+      const activeCat = dropdownCategoryFilter[type] || 'ALL';
+
+      pillContainer.innerHTML = categories.map(cat => {
+        const label = cat === 'ALL' ? 'Semua' : cat;
+        const isActive = activeCat === cat;
+        return `
+          <button type="button" onclick="setDropdownCategory('${type}', '${cat}')"
+            class="px-2.5 py-1 rounded-lg font-semibold shrink-0 transition cursor-pointer ${isActive ? 'bg-blue-600 text-white' : 'bg-white text-slate-600 hover:bg-blue-50 border border-slate-200'}">
+            ${label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function filterLocationDropdown(type) {
+      const input = document.getElementById(`${type}SearchInput`);
+      const listContainer = document.getElementById(`${type}DropdownList`);
+      if (!input || !listContainer) return;
+
+      const query = input.value.trim();
+      const activeCat = dropdownCategoryFilter[type] || 'ALL';
+      const basePlaces = type === 'origin' ? SURABAYA_ORIGIN_LOCATIONS : SURABAYA_DESTINATIONS;
+
+      const items = [];
+
+      if (activeCat !== 'Halte Resmi') {
+        basePlaces.forEach(p => {
+          if (activeCat !== 'ALL' && p.category !== activeCat) return;
+          const blob = `${p.name} ${p.category} ${p.area} ${p.keywords}`.toLowerCase();
+          const score = computeSemanticMatchScore(query, p.name, blob);
+          if (score > 0) {
+            const nearest = findNearestStopsList(p.lat, p.lng, 1, selectedTransportMode)[0];
+            items.push({
+              score: score + 5,
+              name: p.name,
+              subtitle: `${p.category} • ${p.area}`,
+              isExactStop: false,
+              isUkPetra: Boolean(p.isUkPetra),
+              nearestStopName: nearest ? nearest.stop.name.split('(')[0].trim() : '',
+              nearestDistText: nearest ? formatDistance(nearest.distanceKm) : '',
+              corridors: nearest ? nearest.stop.corridors : [],
+              placeObj: {
+                name: p.name,
+                area: p.area,
+                lat: p.lat,
+                lng: p.lng,
+                isExactStop: false,
+                stopId: null,
+                isUkPetra: Boolean(p.isUkPetra)
+              }
+            });
+          }
+        });
+      }
+
+      if (activeCat === 'ALL' || activeCat === 'Halte Resmi') {
+        SURABAYA_STOPS.forEach(s => {
+          if (selectedTransportMode !== 'ALL' && !s.corridors.some(c => c.operator === selectedTransportMode)) {
+            return;
+          }
+          const blob = `${s.name} ${s.area} ${s.landmarkHint} ${s.aliases}`.toLowerCase();
+          const score = computeSemanticMatchScore(query, s.name, blob);
+          if (score > 0) {
+            items.push({
+              score,
+              name: s.name,
+              subtitle: `Halte Resmi • ${s.landmarkHint}`,
+              isExactStop: true,
+              isUkPetra: false,
+              nearestStopName: s.name,
+              nearestDistText: '0 m',
+              corridors: s.corridors,
+              placeObj: {
+                name: s.name,
+                area: s.area,
+                lat: s.lat,
+                lng: s.lng,
+                isExactStop: true,
+                stopId: s.id,
+                isUkPetra: false
+              }
+            });
+          }
+        });
+      }
+
+      items.sort((a, b) => b.score - a.score);
+      const limited = items.slice(0, 18);
+
+      if (limited.length === 0) {
+        listContainer.innerHTML = `<div class="p-4 text-center text-xs text-slate-500">Lokasi tidak ditemukan. Coba kata kunci kawasan lain di Surabaya.</div>`;
+        return;
+      }
+
+      listContainer.innerHTML = limited.map(item => {
+        const badges = item.corridors.slice(0, 3).map(c =>
+          `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold text-white" style="background-color:${c.color}">${c.code}</span>`
+        ).join('');
+        const encodedPlace = encodeURIComponent(JSON.stringify(item.placeObj));
+
+        return `
+          <button type="button" onclick="selectLocationFromEncodedDropdown('${type}', '${encodedPlace}')"
+            class="w-full px-4 py-3 text-left hover:bg-blue-50/70 transition flex items-center justify-between gap-2 cursor-pointer">
+            <div class="min-w-0">
+              <p class="text-xs sm:text-sm font-semibold text-slate-900 truncate">${item.name}</p>
+              <p class="text-[11px] text-slate-500 truncate">${item.subtitle}</p>
+              ${!item.isExactStop ? `<p class="text-[11px] text-blue-700 font-medium mt-0.5">Halte utama: ${item.isUkPetra ? 'Halte Siwalankerto (Arah KBS / Kota) (±950 m)' : `${item.nearestStopName} (${item.nearestDistText})`}</p>` : ''}
+            </div>
+            <div class="flex items-center gap-1 shrink-0">${badges}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectLocationFromEncodedDropdown(type, encodedPlace) {
+      try {
+        const placeObj = JSON.parse(decodeURIComponent(encodedPlace));
+        setSelectedLocation(type, placeObj);
+      } catch (err) {
+        showToast('Gagal memilih lokasi tersebut.', 'error');
+      }
+    }
+
+    function setSelectedLocationFromEncoded(type, encodedPlace, forcedStopId, isManualOverride) {
+      try {
+        const placeObj = JSON.parse(decodeURIComponent(encodedPlace));
+        setSelectedLocation(type, placeObj, forcedStopId, isManualOverride);
+      } catch (err) {
+        showToast('Gagal memperbarui pilihan halte.', 'error');
+      }
+    }
+
+    /**
+     * 8. PENCARIAN HALTE TERDEKAT & ATURAN KHUSUS UK PETRA
+     */
+    function isUkPetraPlace(placeObj) {
+      if (!placeObj) return false;
+      if (placeObj.isUkPetra) return true;
+      return /\bpetra\b/i.test(placeObj.name || '');
+    }
+
+    function isSouthOfSiwalankerto(placeObj) {
+      if (!placeObj) return false;
+      if (placeObj.stopId === 'PURABAYA' || placeObj.stopId === 'DUKUH_MENANGGAL') return true;
+      return typeof placeObj.lat === 'number' && placeObj.lat < -7.3405;
+    }
+
+    function findNearestStopsList(lat, lng, limit = 4, modeFilter = selectedTransportMode) {
+      const scored = SURABAYA_STOPS.map(stop => {
+        const distanceKm = calculateHaversineKm(lat, lng, stop.lat, stop.lng);
+        const walkMinutes = Math.max(1, Math.round((distanceKm * 1000) / 75));
+        const hasSB = stop.corridors.some(c => c.operator === 'SB');
+        const hasFD = stop.corridors.some(c => c.operator === 'FD');
+
+        let modePenaltyKm = 0;
+        if (modeFilter === 'SB' && !hasSB) modePenaltyKm = 50;
+        if (modeFilter === 'FD' && !hasFD) modePenaltyKm = 50;
+        if (modeFilter === 'ALL' && !hasSB) modePenaltyKm = 0.45;
+
+        return {
+          stop,
+          distanceKm,
+          walkMinutes,
+          hasSB,
+          sortScore: distanceKm + modePenaltyKm
+        };
+      });
+
+      scored.sort((a, b) => a.sortScore - b.sortScore);
+      return scored.slice(0, limit);
+    }
+
+    function setSelectedLocation(type, placeObj, forcedStopId = null, isManualOverride = false) {
+      const topNearby = findNearestStopsList(placeObj.lat, placeObj.lng, 4, selectedTransportMode);
+      const petraLocation = isUkPetraPlace(placeObj);
+      let chosenEntry = topNearby[0];
+
+      // Aturan khusus UK Petra:
+      // - Keberangkatan awal diarahkan ke Halte Siwalankerto (Arah KBS / Kota), kecuali jika menuju Purabaya (selatan)
+      // - Tujuan ke UK Petra diarahkan ke Halte Siwalankerto 2 (jika dari utara/barat/timur) atau Halte Siwalankerto (jika dari Purabaya)
+      if (petraLocation && !forcedStopId && selectedTransportMode !== 'FD') {
+        const headingSouth = type === 'origin'
+          ? isSouthOfSiwalankerto(selectedDestPlace)
+          : !isSouthOfSiwalankerto(selectedOriginPlace);
+        const preferredPetraStopId = headingSouth ? 'SIWALANKERTO_2' : 'SIWALANKERTO';
+        const preferredStopObj = STOPS_BY_ID[preferredPetraStopId];
+        if (preferredStopObj) {
+          const dist = calculateHaversineKm(placeObj.lat, placeObj.lng, preferredStopObj.lat, preferredStopObj.lng);
+          chosenEntry = {
+            stop: preferredStopObj,
+            distanceKm: dist,
+            walkMinutes: Math.max(1, Math.round((dist * 1000) / 75)),
+            hasSB: true
+          };
+        }
+      } else if (forcedStopId && STOPS_BY_ID[forcedStopId]) {
+        const forcedStop = STOPS_BY_ID[forcedStopId];
+        const dist = placeObj.isExactStop && placeObj.stopId === forcedStopId
+          ? 0
+          : calculateHaversineKm(placeObj.lat, placeObj.lng, forcedStop.lat, forcedStop.lng);
+        chosenEntry = {
+          stop: forcedStop,
+          distanceKm: dist,
+          walkMinutes: dist === 0 ? 0 : Math.max(1, Math.round((dist * 1000) / 75)),
+          hasSB: forcedStop.corridors.some(c => c.operator === 'SB')
+        };
+      } else if (placeObj.isExactStop && placeObj.stopId && STOPS_BY_ID[placeObj.stopId]) {
+        const exactStop = STOPS_BY_ID[placeObj.stopId];
+        chosenEntry = {
+          stop: exactStop,
+          distanceKm: 0,
+          walkMinutes: 0,
+          hasSB: exactStop.corridors.some(c => c.operator === 'SB')
+        };
+      }
+
+      const enrichedPlace = {
+        ...placeObj,
+        isUkPetra: petraLocation,
+        nearestStopId: chosenEntry.stop.id,
+        distanceToStopKm: chosenEntry.distanceKm,
+        walkMinutes: chosenEntry.walkMinutes
+      };
+
+      const inputEl = document.getElementById(`${type}SearchInput`);
+      const dropdownEl = document.getElementById(`${type}Dropdown`);
+      if (inputEl) inputEl.value = enrichedPlace.name;
+      if (dropdownEl) dropdownEl.classList.add('hidden');
+
+      if (type === 'origin') {
+        selectedOriginPlace = enrichedPlace;
+        // Jika tujuan sudah dipilih dan merupakan UK Petra, sesuaikan halte tujuan terhadap asal baru
+        if (selectedDestPlace && isUkPetraPlace(selectedDestPlace) && !isManualOverride) {
+          setSelectedLocation('dest', selectedDestPlace, null, true);
+        }
+      } else {
+        selectedDestPlace = enrichedPlace;
+        // Jika asal sudah dipilih dan merupakan UK Petra, sesuaikan halte keberangkatan terhadap tujuan baru
+        if (selectedOriginPlace && isUkPetraPlace(selectedOriginPlace) && !isManualOverride) {
+          setSelectedLocation('origin', selectedOriginPlace, null, true);
+        }
+      }
+
+      // Pastikan alternatif halte UK Petra selalu menyertakan kedua Halte Siwalankerto
+      let alternativesForCard = [...topNearby];
+      if (petraLocation) {
+        ['SIWALANKERTO', 'SIWALANKERTO_2', 'UK_PETRA'].forEach(sid => {
+          if (!alternativesForCard.some(a => a.stop.id === sid) && STOPS_BY_ID[sid]) {
+            const st = STOPS_BY_ID[sid];
+            const d = calculateHaversineKm(placeObj.lat, placeObj.lng, st.lat, st.lng);
+            alternativesForCard.push({
+              stop: st,
+              distanceKm: d,
+              walkMinutes: Math.max(1, Math.round((d * 1000) / 75)),
+              hasSB: st.corridors.some(c => c.operator === 'SB')
+            });
+          }
+        });
+      }
+
+      renderStopRecommendationCard(type, enrichedPlace, chosenEntry, alternativesForCard);
+
+      if (selectedOriginPlace && selectedDestPlace && !isManualOverride) {
+        calculateJourneyFromLocations();
+      }
+    }
+
+    function renderStopRecommendationCard(type, placeObj, chosenEntry, alternativesList) {
+      const container = document.getElementById(`${type}StopRecommendation`);
+      if (!container || !chosenEntry) return;
+
+      const isOrigin = type === 'origin';
+      const stop = chosenEntry.stop;
+      const petraLocation = isUkPetraPlace(placeObj);
+      const stopPinUrl = buildGoogleMapsStopLocationUrl(stop);
+      const grabMins = estimateGrabMinutes(chosenEntry.distanceKm);
+      const grabConnectUrl = petraLocation
+        ? (isOrigin
+            ? buildGrabAppBookingUrl(placeObj.lat, placeObj.lng, 'Kampus UK Petra (Siwalankerto)', stop.lat, stop.lng, stop.name)
+            : buildGrabAppBookingUrl(stop.lat, stop.lng, stop.name, placeObj.lat, placeObj.lng, 'Kampus UK Petra (Siwalankerto)'))
+        : '';
+
+      const badgesHtml = stop.corridors.map(c => `
+        <span class="px-2 py-0.5 rounded-md text-[10px] font-bold text-white" style="background-color:${c.color}">${c.code}</span>
+      `).join('');
+
+      const otherAlternatives = alternativesList.filter(a => a.stop.id !== stop.id).slice(0, 3);
+      const encodedPlace = encodeURIComponent(JSON.stringify(placeObj));
+
+      container.innerHTML = `
+        <div class="rounded-2xl border ${isOrigin ? 'bg-blue-50/75 border-blue-200/90' : 'bg-indigo-50/75 border-indigo-200/90'} p-3.5 space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="space-y-0.5">
+              <span class="text-[10px] font-bold uppercase tracking-wider ${isOrigin ? 'text-blue-700' : 'text-indigo-700'}">
+                ${isOrigin ? 'Lokasi Halte Keberangkatan' : 'Lokasi Halte Tujuan (Turun)'}
+              </span>
+              <p class="font-display font-bold text-xs sm:text-sm text-slate-900">${stop.name}</p>
+              <p class="text-[11px] text-slate-700"><strong>Patokan Lokasi:</strong> ${stop.landmarkHint} <span class="text-slate-500">(${stop.area})</span></p>
+            </div>
+            <div class="text-right shrink-0">
+              <span class="inline-block px-2.5 py-1 rounded-xl bg-white border border-slate-200 text-[11px] font-bold text-slate-800 shadow-2xs">
+                ${chosenEntry.distanceKm === 0 ? 'Titik Halte' : `±${formatDistance(chosenEntry.distanceKm)} dari titik Anda`}
+              </span>
+            </div>
+          </div>
+
+          ${petraLocation ? `
+            <div class="rounded-xl bg-white/95 border border-emerald-200 p-3 space-y-2 text-[11px] text-slate-700 leading-relaxed">
+              <p>
+                ${isOrigin
+                  ? `<strong>Akses UK Petra → ${stop.name.split('(')[0].trim()}:</strong> Berada di Jl. Ahmad Yani (±${formatDistance(chosenEntry.distanceKm)} dari kampus). Anda bisa langsung pesan <strong>Grab (±${grabMins} mnt)</strong> atau jalan kaki (±${chosenEntry.walkMinutes} mnt).`
+                  : `<strong>Akses ${stop.name.split('(')[0].trim()} → UK Petra:</strong> Berada di Jl. Ahmad Yani (±${formatDistance(chosenEntry.distanceKm)} menuju kampus). Anda bisa langsung pesan <strong>Grab (±${grabMins} mnt)</strong> atau jalan kaki (±${chosenEntry.walkMinutes} mnt).`}
+              </p>
+              <div class="flex flex-wrap items-center gap-2">
+                <a href="${grabConnectUrl}" target="_blank" rel="noopener noreferrer"
+                  onclick="showToast('Membuka aplikasi Grab dengan titik jemput & tujuan otomatis...', 'success')"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition shadow-2xs">
+                  <span>Pesan Grab ${isOrigin ? `ke ${stop.name.split('(')[0].trim()}` : 'ke UK Petra'} (±${grabMins} mnt) ↗</span>
+                </a>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-semibold">
+                  Atau Jalan Kaki (±${chosenEntry.walkMinutes} mnt)
+                </span>
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/70">
+            <div class="flex flex-wrap items-center gap-1">
+              <span class="text-[10px] text-slate-500 mr-0.5">Koridor:</span>
+              ${badgesHtml}
+            </div>
+
+            <a href="${stopPinUrl}" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold transition shadow-2xs">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span>Lihat Lokasi Halte di Maps ↗</span>
+            </a>
+          </div>
+
+          ${otherAlternatives.length > 0 ? `
+            <div class="pt-1 flex flex-wrap items-center gap-1.5 text-[11px]">
+              <span class="text-slate-500">${petraLocation ? 'Pilihan Halte Siwalankerto / Sekitar:' : 'Alternatif halte sekitar:'}</span>
+              ${otherAlternatives.map(alt => `
+                <button type="button"
+                  onclick="setSelectedLocationFromEncoded('${type}', '${encodedPlace}', '${alt.stop.id}', true)"
+                  class="px-2.5 py-0.5 rounded-lg bg-white hover:bg-blue-600 hover:text-white border border-slate-200 text-slate-700 font-medium transition cursor-pointer">
+                  ${alt.stop.name.split('(')[0].trim()} (${formatDistance(alt.distanceKm)})
+                </button>
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function clearLocationField(type) {
+      if (type === 'origin') {
+        selectedOriginPlace = null;
+        document.getElementById('originSearchInput').value = '';
+        document.getElementById('originStopRecommendation').innerHTML = '';
+      } else {
+        selectedDestPlace = null;
+        document.getElementById('destSearchInput').value = '';
+        document.getElementById('destStopRecommendation').innerHTML = '';
+      }
+      currentDisplayedPlan = null;
+    }
+
+    function swapOriginAndDestination() {
+      const temp = selectedOriginPlace;
+      const tempVal = document.getElementById('originSearchInput').value;
+
+      selectedOriginPlace = selectedDestPlace;
+      selectedDestPlace = temp;
+
+      document.getElementById('originSearchInput').value = document.getElementById('destSearchInput').value;
+      document.getElementById('destSearchInput').value = tempVal;
+
+      if (selectedOriginPlace) {
+        setSelectedLocation('origin', selectedOriginPlace);
+      } else {
+        document.getElementById('originStopRecommendation').innerHTML = '';
+      }
+
+      if (selectedDestPlace) {
+        setSelectedLocation('dest', selectedDestPlace);
+      } else {
+        document.getElementById('destStopRecommendation').innerHTML = '';
+      }
+
+      if (selectedOriginPlace && selectedDestPlace) {
+        calculateJourneyFromLocations();
+      }
+    }
+
+    function applyQuickScenario(originId, destId) {
+      const orig = PLACES_BY_ID[originId];
+      const dest = PLACES_BY_ID[destId];
+      if (!orig || !dest) return;
+
+      setSelectedLocation('origin', {
+        name: orig.name,
+        area: orig.area,
+        lat: orig.lat,
+        lng: orig.lng,
+        isExactStop: false,
+        stopId: null,
+        isUkPetra: Boolean(orig.isUkPetra)
+      });
+
+      setSelectedLocation('dest', {
+        name: dest.name,
+        area: dest.area,
+        lat: dest.lat,
+        lng: dest.lng,
+        isExactStop: false,
+        stopId: null,
+        isUkPetra: Boolean(dest.isUkPetra)
+      });
+    }
+
+    /**
+     * 9. ALGORITMA PENCARIAN RUTE & TRANSIT ANTAR-KORIDOR (OPTIMASI SUROBOYO BUS)
+     */
+    const PEDESTRIAN_TRANSFER_PAIRS = {
+      GOZCO: [
+        {
+          targetStopId: 'SANTA_MARIA',
+          walkHint: 'Turun di Halte Gozco (Jl. Raya Darmo sisi timur), lalu nyebrang jalan (±1–2 mnt) ke Halte Santa Maria (depan Sekolah Santa Maria sisi barat) — langsung sambung bus tanpa memutar jauh'
+        }
+      ],
+      SANTA_MARIA: [
+        {
+          targetStopId: 'GOZCO',
+          walkHint: 'Turun di Halte Santa Maria (depan Sekolah Santa Maria sisi barat), lalu nyebrang jalan (±1–2 mnt) ke Halte Gozco (Jl. Raya Darmo sisi timur)'
+        }
+      ]
+    };
+
+    function getCorridorsByMode(modeFilter = selectedTransportMode) {
+      if (!modeFilter || modeFilter === 'ALL') return SURABAYA_CORRIDORS;
+      return SURABAYA_CORRIDORS.filter(c => c.operator === modeFilter);
+    }
+
+    function getCorridorDirectionalSequences(corridor) {
+      const fwd = corridor.forwardStops || corridor.stops;
+      const rev = corridor.reverseStops || [...corridor.stops].reverse();
+      return [
+        { dirKey: 'FWD', stops: fwd },
+        { dirKey: 'REV', stops: rev }
+      ];
+    }
+
+    function findTransitRouteBetweenStops(startStopId, endStopId, modeFilter = selectedTransportMode) {
+      if (startStopId === endStopId) {
+        return { legs: [] };
+      }
+
+      const allowedCorridors = getCorridorsByMode(modeFilter);
+
+      // 1. Cek rute langsung tanpa transit terlebih dahulu (memperhitungkan arah koridor)
+      const directCandidates = [];
+      allowedCorridors.forEach(corridor => {
+        getCorridorDirectionalSequences(corridor).forEach(({ stops: dirStops }) => {
+          const idxA = dirStops.indexOf(startStopId);
+          const idxB = dirStops.indexOf(endStopId);
+          if (idxA !== -1 && idxB !== -1 && idxA < idxB) {
+            const segmentStops = dirStops.slice(idxA, idxB + 1);
+            const directionTerminusId = dirStops[dirStops.length - 1];
+            const sbBonusCost = corridor.operator === 'SB' ? 0 : 4;
+            directCandidates.push({
+              scoreCost: segmentStops.length + sbBonusCost,
+              legs: [{
+                corridor,
+                fromStopId: startStopId,
+                toStopId: endStopId,
+                stops: segmentStops,
+                directionName: STOPS_BY_ID[directionTerminusId].name.split('/')[0].trim()
+              }]
+            });
+          }
+        });
+      });
+
+      if (directCandidates.length > 0) {
+        directCandidates.sort((a, b) => a.scoreCost - b.scoreCost);
+        return { legs: directCandidates[0].legs };
+      }
+
+      // 2. Pencarian rute berbobot (Dijkstra) arah-sadar yang mengoptimalkan Suroboyo Bus (SB)
+      // Mendukung transit di halte yang sama maupun menyeberang antar-halte (mis. Halte Gozco -> nyebrang ke Halte Santa Maria)
+      const queue = [];
+      const bestCostByState = {};
+
+      const startStop = STOPS_BY_ID[startStopId];
+      if (!startStop) return null;
+
+      const startCorridors = startStop.corridors.filter(c => modeFilter === 'ALL' || c.operator === modeFilter);
+      startCorridors.forEach(corridor => {
+        getCorridorDirectionalSequences(corridor).forEach(({ dirKey, stops: dirStops }) => {
+          const startIdx = dirStops.indexOf(startStopId);
+          if (startIdx === -1 || startIdx >= dirStops.length - 1) return;
+
+          const initCost = corridor.operator === 'SB' ? 1.0 : 2.5;
+          const stateKey = `${startStopId}|${corridor.code}|${dirKey}`;
+          bestCostByState[stateKey] = initCost;
+          queue.push({
+            cost: initCost,
+            currentStopId: startStopId,
+            currentCorridor: corridor,
+            dirKey,
+            dirStops,
+            legs: [{
+              corridor,
+              fromStopId: startStopId,
+              stops: [startStopId],
+              directionName: STOPS_BY_ID[dirStops[dirStops.length - 1]].name.split('/')[0].trim()
+            }]
+          });
+        });
+      });
+
+      let bestCompleted = null;
+
+      while (queue.length > 0) {
+        queue.sort((a, b) => a.cost - b.cost);
+        const current = queue.shift();
+        const { cost, currentStopId, currentCorridor, dirKey, dirStops, legs } = current;
+
+        if (bestCompleted && cost >= bestCompleted.cost) continue;
+        if (legs.length > 3) continue;
+
+        const idx = dirStops.indexOf(currentStopId);
+        if (idx === -1 || idx + 1 >= dirStops.length) continue;
+
+        const nextStopId = dirStops[idx + 1];
+        const lastLeg = legs[legs.length - 1];
+
+        if (lastLeg.stops.includes(nextStopId)) continue;
+
+        const hopCost = currentCorridor.operator === 'SB' ? 1.0 : 1.5;
+        const nextCost = cost + hopCost;
+        const updatedStops = [...lastLeg.stops, nextStopId];
+        const updatedLegs = [
+          ...legs.slice(0, -1),
+          { ...lastLeg, toStopId: nextStopId, stops: updatedStops }
+        ];
+
+        if (nextStopId === endStopId) {
+          if (!bestCompleted || nextCost < bestCompleted.cost) {
+            bestCompleted = { cost: nextCost, legs: updatedLegs };
+          }
+          continue;
+        }
+
+        const sameCorridorKey = `${nextStopId}|${currentCorridor.code}|${dirKey}`;
+        if (bestCostByState[sameCorridorKey] === undefined || nextCost < bestCostByState[sameCorridorKey]) {
+          bestCostByState[sameCorridorKey] = nextCost;
+          queue.push({
+            cost: nextCost,
+            currentStopId: nextStopId,
+            currentCorridor,
+            dirKey,
+            dirStops,
+            legs: updatedLegs
+          });
+        }
+
+        const nextStopObj = STOPS_BY_ID[nextStopId];
+        if (nextStopObj && updatedLegs.length < 3) {
+          // A. Transit di titik halte yang sama
+          const eligibleTransferCorridors = nextStopObj.corridors.filter(
+            c => modeFilter === 'ALL' || c.operator === modeFilter
+          );
+          for (const otherCorridor of eligibleTransferCorridors) {
+            if (otherCorridor.code === currentCorridor.code) continue;
+            for (const { dirKey: nextDirKey, stops: nextDirStops } of getCorridorDirectionalSequences(otherCorridor)) {
+              const tIdx = nextDirStops.indexOf(nextStopId);
+              if (tIdx === -1 || tIdx >= nextDirStops.length - 1) continue;
+
+              const transferPenalty = otherCorridor.operator === 'SB' ? 2.5 : 4.2;
+              const transferCost = nextCost + transferPenalty;
+              const transferKey = `${nextStopId}|${otherCorridor.code}|${nextDirKey}`;
+              if (bestCostByState[transferKey] === undefined || transferCost < bestCostByState[transferKey]) {
+                bestCostByState[transferKey] = transferCost;
+                queue.push({
+                  cost: transferCost,
+                  currentStopId: nextStopId,
+                  currentCorridor: otherCorridor,
+                  dirKey: nextDirKey,
+                  dirStops: nextDirStops,
+                  legs: [
+                    ...updatedLegs,
+                    {
+                      corridor: otherCorridor,
+                      fromStopId: nextStopId,
+                      stops: [nextStopId],
+                      directionName: STOPS_BY_ID[nextDirStops[nextDirStops.length - 1]].name.split('/')[0].trim()
+                    }
+                  ]
+                });
+              }
+            }
+          }
+
+          // B. Transit menyeberang jalan antar-halte (contoh: Halte Gozco -> nyebrang ke Halte Santa Maria)
+          const crossWalkOptions = PEDESTRIAN_TRANSFER_PAIRS[nextStopId] || [];
+          for (const crossOpt of crossWalkOptions) {
+            const targetStopObj = STOPS_BY_ID[crossOpt.targetStopId];
+            if (!targetStopObj) continue;
+
+            const targetCorridors = targetStopObj.corridors.filter(
+              c => modeFilter === 'ALL' || c.operator === modeFilter
+            );
+            for (const otherCorridor of targetCorridors) {
+              if (otherCorridor.code === currentCorridor.code) continue;
+              for (const { dirKey: nextDirKey, stops: nextDirStops } of getCorridorDirectionalSequences(otherCorridor)) {
+                const tIdx = nextDirStops.indexOf(crossOpt.targetStopId);
+                if (tIdx === -1 || tIdx >= nextDirStops.length - 1) continue;
+
+                const transferPenalty = otherCorridor.operator === 'SB' ? 2.2 : 4.0;
+                const transferCost = nextCost + transferPenalty;
+                const transferKey = `${crossOpt.targetStopId}|${otherCorridor.code}|${nextDirKey}`;
+                if (bestCostByState[transferKey] === undefined || transferCost < bestCostByState[transferKey]) {
+                  bestCostByState[transferKey] = transferCost;
+                  queue.push({
+                    cost: transferCost,
+                    currentStopId: crossOpt.targetStopId,
+                    currentCorridor: otherCorridor,
+                    dirKey: nextDirKey,
+                    dirStops: nextDirStops,
+                    legs: [
+                      ...updatedLegs,
+                      {
+                        corridor: otherCorridor,
+                        fromStopId: crossOpt.targetStopId,
+                        stops: [crossOpt.targetStopId],
+                        transferWalkHint: crossOpt.walkHint,
+                        directionName: STOPS_BY_ID[nextDirStops[nextDirStops.length - 1]].name.split('/')[0].trim()
+                      }
+                    ]
+                  });
+                }
+              }
+            }
+          }
+        }
+      }
+
+      if (!bestCompleted) return null;
+
+      return {
+        legs: bestCompleted.legs
+      };
+    }
+
+    function calculateJourneyFromLocations() {
+      const container = document.getElementById('routeResultContainer');
+
+      // Auto-match jika pengguna mengetik langsung tanpa klik item dropdown
+      if (!selectedOriginPlace) {
+        const rawOrig = document.getElementById('originSearchInput').value.trim();
+        if (rawOrig) {
+          const allOrigCandidates = [
+            ...SURABAYA_ORIGIN_LOCATIONS.map(p => ({
+              obj: { name: p.name, area: p.area, lat: p.lat, lng: p.lng, isExactStop: false, stopId: null, isUkPetra: Boolean(p.isUkPetra) },
+              score: computeSemanticMatchScore(rawOrig, p.name, `${p.name} ${p.area} ${p.keywords}`.toLowerCase())
+            })),
+            ...SURABAYA_STOPS.map(s => ({
+              obj: { name: s.name, area: s.area, lat: s.lat, lng: s.lng, isExactStop: true, stopId: s.id, isUkPetra: false },
+              score: computeSemanticMatchScore(rawOrig, s.name, `${s.name} ${s.area} ${s.aliases}`.toLowerCase())
+            }))
+          ].filter(x => x.score > 0).sort((a, b) => b.score - a.score);
+
+          if (allOrigCandidates.length > 0) {
+            setSelectedLocation('origin', allOrigCandidates[0].obj);
+          }
+        }
+      }
+
+      if (!selectedDestPlace) {
+        const rawDest = document.getElementById('destSearchInput').value.trim();
+        if (rawDest) {
+          const allDestCandidates = [
+            ...SURABAYA_DESTINATIONS.map(p => ({
+              obj: { name: p.name, area: p.area, lat: p.lat, lng: p.lng, isExactStop: false, stopId: null, isUkPetra: Boolean(p.isUkPetra) },
+              score: computeSemanticMatchScore(rawDest, p.name, `${p.name} ${p.area} ${p.keywords}`.toLowerCase())
+            })),
+            ...SURABAYA_STOPS.map(s => ({
+              obj: { name: s.name, area: s.area, lat: s.lat, lng: s.lng, isExactStop: true, stopId: s.id, isUkPetra: false },
+              score: computeSemanticMatchScore(rawDest, s.name, `${s.name} ${s.area} ${s.aliases}`.toLowerCase())
+            }))
+          ].filter(x => x.score > 0).sort((a, b) => b.score - a.score);
+
+          if (allDestCandidates.length > 0) {
+            setSelectedLocation('dest', allDestCandidates[0].obj);
+          }
+        }
+      }
+
+      if (!selectedOriginPlace || !selectedDestPlace) {
+        showToast('Silakan pilih Lokasi Keberangkatan dan Destinasi Tujuan terlebih dahulu.', 'error');
+        return;
+      }
+
+      const modeLabelText = selectedTransportMode === 'SB'
+        ? 'Suroboyo Bus'
+        : selectedTransportMode === 'FD'
+          ? 'Wira-Wiri Feeder'
+          : 'Suroboyo Bus & Wira-Wiri';
+
+      updateDynamicSEO(
+        `Rute ${modeLabelText}: ${selectedOriginPlace.name} ke ${selectedDestPlace.name} — SmartRoute`,
+        `Panduan perjalanan naik ${modeLabelText} dari ${selectedOriginPlace.name} menuju ${selectedDestPlace.name} lengkap dengan halte terdekat dan titik transit di SmartRoute.`
+      );
+
+      const startStop = STOPS_BY_ID[selectedOriginPlace.nearestStopId];
+      const endStop = STOPS_BY_ID[selectedDestPlace.nearestStopId];
+      const transitResult = findTransitRouteBetweenStops(startStop.id, endStop.id, selectedTransportMode);
+
+      if (!transitResult) {
+        const isFilteredMode = selectedTransportMode !== 'ALL';
+        const selectedModeName = selectedTransportMode === 'SB' ? 'Suroboyo Bus saja' : 'Wira-Wiri Feeder saja';
+
+        container.innerHTML = `
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 sm:p-5 text-xs text-amber-950 space-y-3">
+            <div class="space-y-1">
+              <p class="font-display font-bold text-sm text-amber-900">
+                ${isFilteredMode
+                  ? `Belum tersedia jalur khusus ${selectedModeName} untuk rute ini`
+                  : 'Rute tidak ditemukan secara otomatis'}
+              </p>
+              <p class="text-amber-800 leading-relaxed">
+                ${isFilteredMode
+                  ? `Jaringan <strong>${selectedModeName}</strong> belum menghubungkan <strong>${startStop.name}</strong> ke <strong>${endStop.name}</strong> secara langsung. Anda dapat menggabungkan Suroboyo Bus dan Wira-Wiri dalam 1 kali tarif integrasi.`
+                  : 'Coba pilih alternatif halte terdekat lainnya di sekitar lokasi keberangkatan atau destinasi Anda.'}
+              </p>
+            </div>
+            ${isFilteredMode ? `
+              <button type="button" onclick="setTransportMode('ALL')"
+                class="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-xs transition cursor-pointer">
+                Gunakan Kombinasi Suroboyo Bus + Wira-Wiri
+              </button>
+            ` : ''}
+          </div>
+        `;
+        return;
+      }
+
+      const plan = {
+        origin: selectedOriginPlace,
+        dest: selectedDestPlace,
+        startStop,
+        endStop,
+        legs: transitResult.legs,
+        mode: selectedTransportMode
+      };
+      currentDisplayedPlan = plan;
+
+      const transferCount = Math.max(0, plan.legs.length - 1);
+      const totalTransitStops = plan.legs.reduce((acc, l) => acc + Math.max(0, l.stops.length - 1), 0);
+      const totalDurationMin = Math.max(8, (plan.origin.walkMinutes || 0) + (plan.dest.walkMinutes || 0) + totalTransitStops * 4 + transferCount * 5);
+
+      const startStopPinUrl = buildGoogleMapsStopLocationUrl(startStop);
+      const endStopPinUrl = buildGoogleMapsStopLocationUrl(endStop);
+      const grabStartMins = estimateGrabMinutes(plan.origin.distanceToStopKm || 0);
+      const grabEndMins = estimateGrabMinutes(plan.dest.distanceToStopKm || 0);
+      const isOriginPetra = isUkPetraPlace(plan.origin);
+      const isDestPetra = isUkPetraPlace(plan.dest);
+      const originPetraGrabUrl = isOriginPetra
+        ? buildGrabAppBookingUrl(plan.origin.lat, plan.origin.lng, 'Kampus UK Petra (Siwalankerto)', startStop.lat, startStop.lng, startStop.name)
+        : '';
+      const destPetraGrabUrl = isDestPetra
+        ? buildGrabAppBookingUrl(endStop.lat, endStop.lng, endStop.name, plan.dest.lat, plan.dest.lng, 'Kampus UK Petra (Siwalankerto)')
+        : '';
+
+      const legsHtml = plan.legs.length === 0
+        ? `
+          <div class="relative pl-6 pb-3 border-l-2 border-dashed border-slate-300">
+            <span class="absolute -left-[9px] top-0.5 w-4 h-4 rounded-full bg-emerald-500 border-2 border-white shadow"></span>
+            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 text-xs text-emerald-950">
+              Titik asal dan destinasi Anda berada di area halte yang sama (<strong>${startStop.name}</strong>), sehingga tidak perlu naik bus.
+            </div>
+          </div>
+        `
+        : plan.legs.map((leg, idx) => {
+          const fromSt = STOPS_BY_ID[leg.fromStopId];
+          const toSt = STOPS_BY_ID[leg.toStopId];
+          const passedCount = Math.max(1, leg.stops.length - 1);
+          const isTransferNext = idx < plan.legs.length - 1;
+          const nextLeg = isTransferNext ? plan.legs[idx + 1] : null;
+          const nextFromSt = nextLeg ? STOPS_BY_ID[nextLeg.fromStopId] : null;
+          const isCrosswalkTransfer = Boolean(nextLeg && nextLeg.fromStopId !== leg.toStopId && nextFromSt);
+
+          return `
+            <div class="relative pl-6 pb-4 ${idx < plan.legs.length - 1 ? 'border-l-2 border-dashed border-blue-300' : ''}">
+              <span class="absolute -left-[9px] top-0.5 w-4 h-4 rounded-full border-2 border-white shadow" style="background-color:${leg.corridor.color}"></span>
+
+              <div class="bg-slate-50/90 border border-slate-200/90 rounded-2xl p-4 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold text-white" style="background-color:${leg.corridor.color}">
+                      ${leg.corridor.code}
+                    </span>
+                    <span class="text-xs font-bold text-slate-900">${leg.corridor.operatorName}</span>
+                  </div>
+                  <span class="text-[11px] font-medium text-slate-500">Arah: ${leg.directionName}</span>
+                </div>
+
+                <p class="text-xs text-slate-700 leading-relaxed">
+                  Naik dari <strong>${fromSt.name}</strong>, melewati <strong>${passedCount} halte</strong>, lalu turun di <strong>${toSt.name}</strong>.
+                </p>
+
+                <details class="text-[11px] text-slate-600">
+                  <summary class="cursor-pointer font-semibold text-blue-700 hover:underline">Lihat daftar halte yang dilalui (${leg.stops.length} titik)</summary>
+                  <div class="mt-2 flex flex-wrap gap-1.5">
+                    ${leg.stops.map((sid, sIdx) => `
+                      <span class="px-2 py-0.5 rounded-lg bg-white border border-slate-200 ${sIdx === 0 || sIdx === leg.stops.length - 1 ? 'font-bold text-slate-900' : ''}">
+                        ${STOPS_BY_ID[sid].name.split('/')[0].trim()}
+                      </span>
+                    `).join('')}
+                  </div>
+                </details>
+              </div>
+
+              ${isTransferNext ? (isCrosswalkTransfer ? `
+                <div class="mt-3 bg-amber-50 border border-amber-300 rounded-2xl p-3.5 text-xs text-amber-950 space-y-2.5">
+                  <div class="space-y-1">
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-200/80 text-amber-950 text-[10px] font-extrabold">
+                      <span>⇄ Turun &amp; Nyebrang Jalan</span>
+                    </div>
+                    <p class="font-bold text-amber-950">
+                      Turun di ${toSt.name.split('(')[0].trim()} → Nyebrang ke ${nextFromSt.name.split('(')[0].trim()}
+                    </p>
+                    <p class="text-[11px] text-amber-900 leading-relaxed">
+                      ${nextLeg.transferWalkHint || `Turun di ${toSt.name}, lalu menyeberang ke ${nextFromSt.name}`} untuk naik <strong>${nextLeg.corridor.operatorName} (${nextLeg.corridor.code})</strong>.
+                    </p>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2 pt-1">
+                    <a href="${buildGoogleMapsStopLocationUrl(toSt)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-600 text-amber-900 hover:text-white border border-amber-300 font-bold text-[11px] transition">
+                      Lokasi ${toSt.name.split('(')[0].trim()} ↗
+                    </a>
+                    <a href="${buildGoogleMapsStopLocationUrl(nextFromSt)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-[11px] transition">
+                      Lokasi ${nextFromSt.name.split('(')[0].trim()} ↗
+                    </a>
+                  </div>
+                </div>
+              ` : `
+                <div class="mt-3 bg-amber-50 border border-amber-200 rounded-2xl px-3.5 py-2.5 text-xs text-amber-950 flex flex-wrap items-center justify-between gap-2">
+                  <div class="space-y-1">
+                    <div>
+                      <span class="font-bold">⇄ Transit di ${toSt.name}:</span>
+                      <span>Pindah ke <strong>${nextLeg.corridor.operatorName} (${nextLeg.corridor.code})</strong> — <em>${toSt.landmarkHint}</em>.</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1 text-[10px]">
+                      <span class="text-amber-800 font-semibold">Halte integrasi dilewati:</span>
+                      ${toSt.corridors.map(c => `<span class="px-1.5 py-0.5 rounded font-bold text-white" style="background-color:${c.color}">${c.code}</span>`).join('')}
+                    </div>
+                  </div>
+                  <a href="${buildGoogleMapsStopLocationUrl(toSt)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-600 text-amber-900 hover:text-white border border-amber-300 font-bold shrink-0 transition">
+                    Lokasi Halte Transit ↗
+                  </a>
+                </div>
+              `) : ''}
+            </div>
+          `;
+        }).join('');
+
+      container.innerHTML = `
+        <div class="bg-white border border-slate-200/90 rounded-3xl p-5 sm:p-6 shadow-lg shadow-slate-200/40 space-y-5">
+          <!-- Ringkasan Rute -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+            <div class="space-y-1">
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[11px] font-bold border border-blue-100">
+                <span>${transferCount === 0 ? 'Rute Langsung (Tanpa Transit)' : `${transferCount}x Transit Koridor`}</span>
+              </div>
+              <h2 class="font-display font-extrabold text-base sm:text-lg text-slate-900">
+                ${plan.origin.name} → ${plan.dest.name}
+              </h2>
+            </div>
+
+            <div class="flex items-center gap-2 text-xs">
+              <div class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 font-bold">
+                ±${totalDurationMin} mnt
+              </div>
+              <div class="px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 font-bold">
+                ${totalTransitStops} halte
+              </div>
+            </div>
+          </div>
+
+          <!-- Tahapan Perjalanan -->
+          <div class="space-y-3">
+            <!-- Langkah 1: Lokasi Halte Keberangkatan -->
+            <div class="relative pl-6 pb-3 border-l-2 border-dashed border-slate-300">
+              <span class="absolute -left-[9px] top-0.5 w-4 h-4 rounded-full bg-blue-600 border-2 border-white shadow"></span>
+              <div class="bg-blue-50/75 border border-blue-100 rounded-2xl p-3.5 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-blue-950">1. Lokasi Halte Keberangkatan</span>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    ${isOriginPetra ? `
+                      <a href="${originPetraGrabUrl}" target="_blank" rel="noopener noreferrer"
+                        onclick="showToast('Membuka Grab dari UK Petra ke ${startStop.name.split('(')[0].trim()}...', 'success')"
+                        class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition shadow-2xs">
+                        Pesan Grab ke Halte ↗
+                      </a>
+                    ` : ''}
+                    <a href="${startStopPinUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold transition shadow-2xs">
+                      Lihat Lokasi Halte ↗
+                    </a>
+                  </div>
+                </div>
+                <p class="text-xs text-slate-800 leading-relaxed">
+                  <strong>${startStop.name}</strong> — ${startStop.landmarkHint} (${startStop.area}).
+                </p>
+                <p class="text-[11px] text-slate-600">
+                  ${plan.origin.distanceToStopKm === 0
+                    ? 'Posisi awal Anda sudah berada tepat di halte ini.'
+                    : `Jarak dari <strong>${plan.origin.name}</strong> sekitar <strong>${formatDistance(plan.origin.distanceToStopKm)}</strong> (bisa Grab ±${grabStartMins} mnt atau jalan kaki ±${plan.origin.walkMinutes} mnt).`}
+                </p>
+              </div>
+            </div>
+
+            <!-- Koridor Bus / Feeder -->
+            ${legsHtml}
+
+            <!-- Langkah Akhir: Lokasi Halte Tujuan -->
+            <div class="relative pl-6">
+              <span class="absolute -left-[9px] top-0.5 w-4 h-4 rounded-full bg-indigo-600 border-2 border-white shadow"></span>
+              <div class="bg-indigo-50/75 border border-indigo-100 rounded-2xl p-3.5 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-indigo-950">Lokasi Halte Tujuan (Turun)</span>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    ${isDestPetra ? `
+                      <a href="${destPetraGrabUrl}" target="_blank" rel="noopener noreferrer"
+                        onclick="showToast('Membuka Grab dari ${endStop.name.split('(')[0].trim()} ke UK Petra...', 'success')"
+                        class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition shadow-2xs">
+                        Pesan Grab ke UK Petra ↗
+                      </a>
+                    ` : ''}
+                    <a href="${endStopPinUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold transition shadow-2xs">
+                      Lihat Lokasi Halte ↗
+                    </a>
+                  </div>
+                </div>
+                <p class="text-xs text-slate-800 leading-relaxed">
+                  <strong>${endStop.name}</strong> — ${endStop.landmarkHint} (${endStop.area}).
+                </p>
+                <p class="text-[11px] text-slate-600">
+                  ${plan.dest.distanceToStopKm === 0
+                    ? 'Destinasi tujuan Anda berada tepat di area halte ini.'
+                    : `Jarak ke <strong>${plan.dest.name}</strong> sekitar <strong>${formatDistance(plan.dest.distanceToStopKm)}</strong> (bisa Grab ±${grabEndMins} mnt atau jalan kaki ±${plan.dest.walkMinutes} mnt).`}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tombol Cek Titik Lokasi Halte di Google Maps & Salin -->
+          <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+            <a href="${startStopPinUrl}" target="_blank" rel="noopener noreferrer"
+              class="flex-1 py-3 px-4 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-display font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 shadow-md shadow-blue-600/20">
+              <span>Pin Halte Naik ↗</span>
+            </a>
+
+            <a href="${endStopPinUrl}" target="_blank" rel="noopener noreferrer"
+              class="flex-1 py-3 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 shadow-md shadow-indigo-600/20">
+              <span>Pin Halte Turun ↗</span>
+            </a>
+
+            <button type="button" onclick="copyCurrentPlanSummary()"
+              class="py-3 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span>Salin Info</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * 10. INTEGRASI LANGSUNG GOOGLE MAPS & SALIN RINGKASAN RUTE
+     */
+    function useStopAsOriginFromDirectory(stopId) {
+      const stop = STOPS_BY_ID[stopId];
+      if (!stop) return;
+      navigateToPage('planner');
+      setSelectedLocation('origin', {
+        name: stop.name,
+        area: stop.area,
+        lat: stop.lat,
+        lng: stop.lng,
+        isExactStop: true,
+        stopId: stop.id
+      }, stop.id);
+    }
+
+    function copyCurrentPlanSummary() {
+      if (!currentDisplayedPlan) return;
+      const p = currentDisplayedPlan;
+      const stepsText = p.legs.map((leg, i) => {
+        const f = STOPS_BY_ID[leg.fromStopId].name;
+        const t = STOPS_BY_ID[leg.toStopId].name;
+        const crossNote = leg.transferWalkHint ? ` (${leg.transferWalkHint}) -> ` : '';
+        return `${i + 2}. ${crossNote}Naik ${leg.corridor.operatorName} (${leg.corridor.code}) dari ${f} -> turun di ${t}`;
+      }).join('\n');
+
+      const summary = [
+        `Panduan SmartRoute Surabaya:`,
+        `Asal: ${p.origin.name}`,
+        `Tujuan: ${p.dest.name}`,
+        `1. Lokasi Halte Naik: ${p.startStop.name} (${p.startStop.landmarkHint}) -> ${buildGoogleMapsStopLocationUrl(p.startStop)}`,
+        stepsText,
+        `Lokasi Halte Turun: ${p.endStop.name} (${p.endStop.landmarkHint}) -> ${buildGoogleMapsStopLocationUrl(p.endStop)}`
+      ].filter(Boolean).join('\n');
+
+      copyTextToClipboardSafe(summary);
+    }
+
+    /**
+     * 11. DIREKTORI LENGKAP HALTE & KORIDOR (HALAMAN 3)
+     */
+    function renderStopsDirectory() {
+      const grid = document.getElementById('directoryStopsGrid');
+      if (!grid) return;
+
+      const input = document.getElementById('directoryStopSearch');
+      const q = (input ? input.value : '').trim();
+
+      const filtered = SURABAYA_STOPS
+        .map(s => {
+          const blob = `${s.name} ${s.area} ${s.landmarkHint} ${s.aliases}`.toLowerCase();
+          const score = computeSemanticMatchScore(q, s.name, blob);
+          return { stop: s, score };
+        })
+        .filter(item => item.score > 0)
+        .sort((a, b) => (q ? b.score - a.score : 0))
+        .map(item => item.stop);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p class="text-xs text-slate-500 col-span-full text-center py-6">Tidak ada halte yang cocok dengan pencarian Anda.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(stop => {
+        const badges = stop.corridors.map(c =>
+          `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold text-white" style="background-color:${c.color}">${c.code}</span>`
+        ).join('');
+
+        return `
+          <article class="border border-slate-200/90 hover:border-blue-300 rounded-2xl p-4 bg-slate-50/70 hover:bg-white transition-all flex flex-col justify-between gap-3 shadow-2xs">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-display font-bold text-xs sm:text-sm text-slate-900">${stop.name}</h3>
+                <span class="text-[10px] font-semibold px-2.5 py-0.5 rounded-lg bg-white border border-slate-200 text-slate-600 shrink-0">${stop.area}</span>
+              </div>
+              <p class="text-[11px] text-slate-600 mt-1">${stop.landmarkHint}</p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-slate-200/70">
+              <div class="flex flex-wrap gap-1">${badges}</div>
+              <div class="flex items-center gap-2 text-[11px] font-bold">
+                <button type="button" onclick="useStopAsOriginFromDirectory('${stop.id}')" class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white transition cursor-pointer">
+                  Titik Awal
+                </button>
+                <a href="${buildGoogleMapsStopLocationUrl(stop)}" target="_blank" rel="noopener noreferrer"
+                  class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-900 text-slate-800 hover:text-white border border-slate-200 transition">
+                  Lokasi Halte ↗
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function setCorridorFilter(filter) {
+      activeCorridorFilter = filter;
+      ['ALL', 'SB', 'FD'].forEach(f => {
+        const btn = document.getElementById(`corrFilter-${f}`);
+        if (!btn) return;
+        btn.className = f === filter
+          ? 'px-3 py-1 rounded-lg font-semibold bg-white text-blue-700 shadow-2xs cursor-pointer'
+          : 'px-3 py-1 rounded-lg font-semibold text-slate-600 hover:text-slate-900 cursor-pointer';
+      });
+      renderCorridorList();
+    }
+
+    function renderCorridorList() {
+      const grid = document.getElementById('corridorsGrid');
+      if (!grid) return;
+
+      const list = SURABAYA_CORRIDORS.filter(c =>
+        activeCorridorFilter === 'ALL' || c.operator === activeCorridorFilter
+      );
+
+      grid.innerHTML = list.map(corr => {
+        const firstStop = STOPS_BY_ID[corr.stops[0]];
+        const lastStop = STOPS_BY_ID[corr.stops[corr.stops.length - 1]];
+        const startName = firstStop.name.split('/')[0].trim();
+        const endName = lastStop.name.split('/')[0].trim();
+        const firstStopPinUrl = buildGoogleMapsStopLocationUrl(firstStop);
+        const lastStopPinUrl = buildGoogleMapsStopLocationUrl(lastStop);
+
+        return `
+          <article class="bg-white border border-slate-200/90 hover:border-blue-300 rounded-3xl p-4 sm:p-5 shadow-2xs space-y-3 transition-all">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <span class="px-3 py-1.5 rounded-xl text-xs font-extrabold text-white shrink-0 shadow-2xs" style="background-color:${corr.color}">
+                  ${corr.code}
+                </span>
+                <div>
+                  <span class="text-[11px] font-semibold text-slate-500 block">${corr.operatorName}</span>
+                  <h3 class="font-display font-bold text-xs sm:text-sm text-slate-900">${corr.name}</h3>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-[11px] text-slate-600">
+              <strong>Rute:</strong> ${startName} ⇄ ${endName} (${corr.stops.length} halte) • Interval ±${corr.headway}
+            </p>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-slate-100 text-[11px]">
+              <span class="text-slate-500 font-medium">${corr.tariff}</span>
+              <div class="flex items-center gap-2">
+                <a href="${firstStopPinUrl}" target="_blank" rel="noopener noreferrer" class="font-bold text-blue-700 hover:text-blue-800 hover:underline">
+                  Halte Awal ↗
+                </a>
+                <span class="text-slate-300">|</span>
+                <a href="${lastStopPinUrl}" target="_blank" rel="noopener noreferrer" class="font-bold text-blue-700 hover:text-blue-800 hover:underline">
+                  Halte Akhir ↗
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Tutup dropdown saat klik di luar kolom input
+    document.addEventListener('click', event => {
+      const origInput = document.getElementById('originSearchInput');
+      const origDrop = document.getElementById('originDropdown');
+      const destInput = document.getElementById('destSearchInput');
+      const destDrop = document.getElementById('destDropdown');
+
+      if (origDrop && origInput && !origDrop.contains(event.target) && event.target !== origInput) {
+        origDrop.classList.add('hidden');
+      }
+      if (destDrop && destInput && !destDrop.contains(event.target) && event.target !== destInput) {
+        destDrop.classList.add('hidden');
+      }
+    });
+
+    // Inisialisasi awal saat dokumen selesai dimuat
+    window.addEventListener('DOMContentLoaded', () => {
+      renderStopsDirectory();
+      renderCorridorList();
+    });
+  </script>
+</body>
+</html>
